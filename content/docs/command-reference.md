@@ -879,6 +879,7 @@ Pause and wait for user input. Useful for pausing during a script or macro.
 |```bug```| Replicate a silicon bug|
 |```otpdump```| Dump the OTP memory|
 |```dummy```| Template for new commands|
+|```nand```| NAND flash test|
 
 A set of command useful or used during development. These commands are not intended for end users, but are available in the firmware.
 
@@ -902,6 +903,77 @@ Valid only on RP2350 or later chips with OTP memory (Bus Pirate 6+).
 ```dummy``` is a template that demonstrates how to create a new command.
 
 If you want to add a new command to the Bus Pirate firmware, you can use this template as a starting point. 
+
+### ```nand``` Probe NAND flash chip
+
+The `nand` command provides diagnostics, maintenance, and destructive test operations for the onboard SPI NAND
+storage. It is available on targets that define `BP_HW_STORAGE_NAND`.
+
+```text
+nand [info|chips|id|raw|regs|gc|scan|stress|move|wipe] [options]
+```
+
+With no action, `nand` runs `nand info`.
+
+#### Actions
+
+| Action | Purpose | Destructive |
+|--------|---------|-------------|
+| `info` | Displays the detected chip, FTL usage, NAND driver counters, and storage/USB MSC diagnostics. This is the default action. | No |
+| `chips` | Lists every SPI NAND model supported by the firmware and its capacity. This action does not require successful chip detection. | No |
+| `id` | Dumps the READ ID byte streams captured during driver initialization at address-byte counts 0, 1, and 2. It remains available when detection fails. | No |
+| `raw` | Issues READ ID directly on the SPI bus, bypassing the driver, before and after a reset. | No |
+| `regs` | Dumps the protection, feature, and status registers. With `--yes`, it also clears block protection and reads the protection register back. | Only with `--yes` |
+| `gc` | Clears a latched NAND I/O fault, forces a garbage-collection pass, and reports the journal size before and after. | No direct data erasure, but it modifies flash allocation |
+| `scan` | Reads every logical sector and reports read errors. Press the Bus Pirate button to abort the scan. | No |
+| `stress` | Repeatedly writes deterministic patterns, forces garbage collection, reads the sectors back, and verifies the data. The file system is overwritten. Run `format` afterward. | **Yes** |
+| `move` | Tests direct and RANDOM PROGRAM LOAD internal page-copy paths near the end of the physical NAND. Available only when `BP_GLOBAL_NAND_MOVE_ENABLE` is enabled. Run `format` or `nand wipe` afterward. | **Yes** |
+| `wipe` | Erases every good block while retaining factory bad-block marks, resets the FTL, and formats a new file system. | **Yes** |
+
+#### Options
+
+| Short flag | Long flag | Argument | Applies to | Purpose |
+|------------|-----------|----------|------------|---------|
+| `-i` | `--iterations` | `<count>` | `stress` | Sets the number of write/GC/verify cycles. Valid range: 1-1000. Default: `4`. |
+| `-n` | `--sectors` | `<sectors>` | `stress` | Sets the number of logical sectors tested, starting at sector 0. Valid range: 1-65535; values above the device capacity are reduced to the device capacity, as are invalid zero values. Default: `64`. |
+| `-y` | `--yes` | None | `regs`, `stress`, `move`, `wipe` | Skips the confirmation prompt. For `regs`, this option also explicitly requests clearing block protection. |
+
+#### Examples
+
+Show device and FTL diagnostics:
+
+```text
+nand
+nand info
+```
+
+List chips supported by the current firmware:
+
+```text
+nand chips
+```
+
+Diagnose a chip that was not detected:
+
+```text
+nand id
+nand raw
+nand regs
+```
+
+#### Operational Notes
+
+- `chips`, `id`, `raw`, and `regs` are low-level diagnostics that can operate without a detected NAND driver handle.
+- Most other actions require storage to be initialized and mounted; if it is not ready, the command reports that the
+  `i` command can be used to mount storage first.
+- `stress`, `wipe`, and `move` can destroy stored files or overwrite the file-system state. Omit `--yes` when an
+  interactive confirmation is desired.
+- A stress failure is reported through the command output as write errors, read errors, or data mismatches.
+
+#### Implementation
+
+- The command definition and handler are in `src/commands/global/nand.c`.
+- Supported vendors and device parameters are in src/nand2/include/nand_private/nand_flash_devices.h.
 
 ## Bus commands
 
