@@ -1,0 +1,8 @@
+m hiz
+# cmdref-hints-demo
+lo	 -h # Complete a global command with Tab
+logic s	 -h # Complete a subcommand with Tab
+logic --fr	 1000000 -h # Complete a long flag with Tab
+logic -o	 8 -h # Complete a short flag with Tab
+# stop
+m hiz

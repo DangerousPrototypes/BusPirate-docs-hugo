@@ -47,6 +47,43 @@ If you choose VT100 mode and see lots of garbage characters in the terminal, che
 
 The Bus Pirate has a simple Linux-like command line interface. Enter a command followed by optional parameters and then press ```enter``` to execute.
 
+### Hints and Tab completion
+
+The command line suggests commands, subcommands, and flags as you type. Hints appear as dimmed **ghost text** to the right of the cursor. Press **Tab** to insert or cycle through completions.
+
+{{% alert context="info" %}}
+Hints and completion are available for commands migrated to the `bp_command_def` system. Legacy commands continue to work but may not provide suggestions. Hints and completion are disabled in simple terminal mode.
+{{% /alert %}}
+
+| You type | Hint shown | Meaning |
+|----------|------------|---------|
+| `log` | `ic` | Remaining letters of a matching command |
+| `logic` | ` start` | First subcommand or positional argument |
+| `logic sh` | `ow` | Remaining letters of a matching subcommand |
+| `logic -` | `i` | First short flag and its argument, if required |
+| `logic -o` | ` <rate>` | Argument expected by the flag |
+| `logic --fr` | `equency <freq>` | Remaining long-flag text and argument |
+| `cmd ` | ` <name>` or ` [name]` | Next required or optional positional argument |
+
+Press **Tab** to replace the word under the cursor with a completion.
+
+| Key | Action |
+|-----|--------|
+| **Tab** | Show the first completion. Press again to cycle; after the final completion the original text returns with a beep. |
+| **Esc** | Cancel completion and restore the original text. |
+| Any other key | Accept the completion and process the key normally. |
+
+Completion is context-sensitive:
+
+- The first word completes to a matching global or current-mode command.
+- A word that does not start with `-` completes to a subcommand.
+- `-` or `-x` completes short flags, including `-h`.
+- `--` or `--xxx` completes long flags, including `--help`.
+
+For example, `logic s` followed by **Tab** cycles through `logic start`, `logic stop`, `logic show`, and the original `logic s`. If nothing matches, Tab does not insert a literal tab.
+
+Short flags are case-insensitive, while long flag names are case-sensitive. Flags accept `-f value`, `--long value`, and `--long=value`. After a subcommand is fully typed and followed by a space, hinting and completion switch to that subcommand's flags.
+
 ### HiZ mode
 The Bus Pirate always starts in high impedance mode (HiZ), a safe mode with all outputs disabled. HiZ mode intends to protect any connected devices from conditions beyond their specifications. From the HiZ prompt, a bus mode can be selected to use a specific protocol with the ```m``` [mode command]({{< relref "/docs/command-reference/#m-set-bus-mode" >}}).
 
@@ -1999,13 +2036,49 @@ NACK the read and properly end the I2C transaction.
 
 {{< termfile source="static/snippets/cmdref-mode-i2c-sniff-help.html" >}}
 
-Sniff I2C packets up to 500kHz.
+The `sniff` command passively decodes I2C traffic at up to 500 kHz. It is provided by the [pico-i2c-sniff](https://github.com/jjsch-dev/pico_i2c_sniffer) project and uses all four state machines of one PIO.
+
+Connect:
+
+- **SDA (IO0)** to the target I2C data line.
+- **SCL (IO1)** to the target I2C clock line.
+- A shared ground between the Bus Pirate and the target.
+
+Enter I2C mode with `m`, then select `I2C`. The mode's transmit speed and clock-stretch settings do not limit the sniffer; the sniffer runs independently at its 500 kHz maximum.
+
+{{% alert context="warning" %}}
+While `sniff` is running, IO2 (`EV0`) and IO3 (`EV1`) are internal event outputs. Do not connect external circuitry to either pin.
+{{% /alert %}}
+
+Run `sniff`, then press **x** to exit. Output uses syntax that is easy to replay from the I2C command line:
+
+```text
+I2C START
+TX: 0 NACK 1 NACK 2 NACK 3 NACK 4 NACK
+I2C STOP
+```
+
+- `[` and `]` indicate START and STOP.
+- `0x00` is a captured data byte.
+- `+` indicates ACK; `-` indicates NACK.
+
+For example, this packet transmitted without an I2C device attached:
+
+```text
+[ 0 1 2 3 4]
+```
+
+is displayed as NACKed bytes:
+
+```text
+[ 0x00- 0x01- 0x02- 0x03- 0x04-]
+```
 
 |Flag|Description|
 |-|-|
-|```-q```| Supress (quiet) ACK in output|
-|```-r```|Print (raw) data, no '[',']','R''W'|
-|```-7```|Use 7-bit addressing in output (default is 8-bit)|
+|```-q```|Suppress successful ACK (`+`) output for concise, replayable packets. NACK (`-`) is still displayed.|
+|```-r```|Print raw data without `[`, `]`, `R`, or `W` framing.|
+|```-7```|Display 7-bit addresses with direction. The default is the raw 8-bit address byte.|
 |```-h```|Show help for the i2c sniff command|
 
 ### ```i2c``` Generic dump register command
@@ -3635,49 +3708,152 @@ LEDs are power hungry, up to 60mA each at full brightness. The programmable powe
 ## INFRARED - RAW
 
 -   **Bus:** Infrared (IR) signals (raw)
--   **Connections:** one transmit pin, one receive pin and ground
--   **Output type:** open drain input, push-pull output (1.65-5volts)
--  **Maximum voltage:** 5volts
+-   **Connections:** IR LED transmitter, one receive sensor, and ground
+-   **Output type:** input and push-pull output (1.65-5 volts)
+-   **Maximum voltage:** 5 volts
 
 {{% alert context="info" %}}
-Infrared is a mode for sending and receiving infrared signals. The Bus Pirate can send and receive  RC5 and NEC protocols, and raw IR signals. Compatible with the [IR Toy v3 plank]({{% relref "/docs/overview/infrared-toy-v3/" %}}).
+Infrared mode sends and receives **RAW** (aIR mark/space timing), **NEC**, and **RC5** signals. It is compatible with the [IR Toy v3 plank]({{% relref "/docs/overview/infrared-toy-v3/" %}}) or equivalent sensors and IR LED driver hardware.
 {{% /alert %}}
 
 ### Connections
 
-| Bus Pirate | Direction                     | Circuit | Description   |
-|------------|--------------------------|---------|---------------|
-| LERN (IO1) | <font size="+2">←</font> | LEARNER      | 20-60kHz IR learner receiver  |
-| BARR (IO3) | <font size="+2">←</font> | 38K BARRIER      | 38kHz IR barrier receiver |
-| IRTX (IO4) | <font size="+2">→</font> | TRANSMIT      | IR transmitter LED |
-| 38K (IO5) |<font size="+2">←</font> | 38K DEMODULATOR      | 36-40kHz IR demodulator |
-| 56K (IO7) |<font size="+2">←</font> | 56K DEMODULATOR      | 56kHz IR demodulator |
+| Bus Pirate pin | Label | Direction | Description |
+|----------------|-------|-----------|-------------|
+| IO0 | — | Internal output | **RAW only:** internal PIO-to-PIO receiver link. Do not connect external circuitry. |
+| IO1 | `LERN` | Input | 20-60 kHz learner receiver used to measure the received carrier frequency. |
+| IO3 | `BARR` | Input | 38 kHz barrier sensor, selected with `-r barrier`. |
+| IO4 | `IRTX` | Output | IR LED transmitter. |
+| IO5 | `38k` | Input | 36-40 kHz demodulator, selected with `-r 38k_demod` (default). |
+| IO7 | `56k` | Input | 56 kHz demodulator, selected with `-r 56k_demod`. |
 
 ### Configuration options
 
 {{< termfile source="static/snippets/cmdref-mode-infrared-config.html" >}}
 
-### Bus commands
+```text
+m infrared [-p raw|nec|rc5] [-f <kHz>] [-r barrier|38k_demod|56k_demod] [-h]
+```
 
-{{% readfile "/_common/other-commands.md" %}}
+With no flags, `m infrared` opens the interactive setup and may offer the settings saved in `bpirrxtx.bp`.
+
+| Short | Long | Argument | Description |
+|:-----:|------|:--------:|-------------|
+| `-p` | `--protocol` | `raw\|nec\|rc5` | IR protocol. Default `raw`. |
+| `-f` | `--freq` | `20-60` kHz | RAW transmit carrier. Default 38 kHz. NEC uses 38 kHz and RC5 uses 36 kHz. |
+| `-r` | `--rxsensor` | `barrier\|38k_demod\|56k_demod` | Receive sensor. Default `38k_demod`. |
+| `-h` | `--help` | — | Show setup help. |
+
+### RAW packet format
+
+Received RAW signals are printed automatically as aIR packets:
+
+```text
+$<kHz>:<MARK1>,<SPACE1>,<MARK2>,<SPACE2>,...,<MARKn>,65535,;
+```
+
+| Field | Meaning |
+|-------|---------|
+| `$<kHz>` | Carrier frequency measured by the learner sensor, rounded to kHz. `0` means measurement failed. |
+| `<MARK>` | Carrier-on duration from 1-65535 µs. |
+| `<SPACE>` | Carrier-off duration from 1-65535 µs. |
+| `65535` | Final space indicating receiver timeout/end of signal. |
+
+Example:
+
+```text
+$38:9024,4497,575,560,575,1690,...,575,65535,;
+```
+
+Every value written with the bus syntax is one MARK/SPACE pair. The upper 16 bits are the MARK duration and the lower 16 bits are the SPACE duration, both in microseconds.
+
+| Goal | Command |
+|------|---------|
+| 9000 µs MARK, 4500 µs SPACE | `0x23281194` |
+| 560 µs MARK, 560 µs SPACE, repeated 8 times | `0x02300230:8` |
+| NEC header followed by one data bit | `0x23281194 0x02300230` |
+
+{{% alert context="warning" %}}
+Do not use zero for a MARK or SPACE duration. For complete captured packets, use `irtx` instead of manually writing individual pairs.
+{{% /alert %}}
+
+Received packets are printed at the command prompt while the receiver is active. The `r` read command is not implemented in infrared mode, and `[`, `]`, `{`, and `}` have no special effect.
+
+### Shared infrared commands
+
+`irtx` and `irrx` always use the RAW/aIR engine, regardless of the selected protocol. The mode temporarily switches to the required engine and restores the active protocol afterwards.
 
 ### ```tvbgone```
 
-{{% alert context="info" %}}
-TV-B-Gone, turn off many brands of TV
-{{% /alert %}}
+```text
+tvbgone [-h]
+```
+
+Transmits 128 North American television power-off codes on IO4 (`IRTX`), with a 250 ms gap between codes. A progress counter is printed while the sequence runs.
 
 ### ```irtx```
 
-{{% alert context="info" %}}
-Transmit IR signals (aIR format)
-{{% /alert %}}
+```text
+irtx [aIR packet] [-f <file>] [-h]
+```
+
+| Short | Long | Argument | Description |
+|:-----:|------|:--------:|-------------|
+| — | — | `<aIR packet>` | Packet in the form `$<kHz>:<MARK1>,<SPACE1>,...,<MARKn>,<SPACEn>,;`. |
+| `-f` | `--file` | `<file>` | Transmit each aIR packet in an 8.3-format file, one packet per line. |
+| `-h` | `--help` | — | Show help. |
+
+A packet may contain up to 127 MARK/SPACE pairs and 512 characters. If a packet ends with a MARK, a 65535 µs final SPACE is appended. The command line consumes the trailing semicolon as a separator, so `irtx` restores it before parsing.
+
+| Goal | Command |
+|------|---------|
+| Transmit a 38 kHz packet | `irtx $38:900,1800,900,65535,;` |
+| Transmit every packet in a file | `irtx -f example.air` |
 
 ### ```irrx```
 
-{{% alert context="info" %}}
-Receive, record, retransmit IR signals (aIR format)
-{{% /alert %}}
+```text
+irrx [-f <file>] [-s 38b|38d|56d] [-h]
+```
+
+| Short | Long | Argument | Description |
+|:-----:|------|:--------:|-------------|
+| `-f` | `--file` | `<file>` | File to which captured packets can be appended. An existing file is overwritten when the command starts. |
+| `-s` | `--sensor` | `38b\|38d\|56d` | `38b`: 38 kHz barrier (IO3); `38d`: 36-40 kHz demodulator (IO5, default); `56d`: 56 kHz demodulator (IO7). |
+| `-h` | `--help` | — | Show help. |
+
+`irrx` waits for a packet and prints it in aIR format. Press `x` while listening to exit. After a packet is received:
+
+| Key | Action |
+|:---:|--------|
+| `s` | Append the packet to the `-f` file. |
+| `r` or `t` | Retransmit the packet. |
+| Space | Listen for the next packet. |
+| `x` | Exit. |
+
+Without `-f`, captured packets can still be displayed or retransmitted, but cannot be saved.
+
+| Goal | Command |
+|------|---------|
+| Capture and display packets | `irrx` |
+| Capture and save packets | `irrx -f example.air` |
+| Capture with the 56 kHz demodulator | `irrx -s 56d` |
+
+### ```test```
+
+```text
+test [-h]
+```
+
+Checks the learner, barrier, 38 kHz demodulator, and 56 kHz demodulator pull-ups, then transmits a test frame and checks reception. Each test reports `OK` or `FAIL`, followed by the total failure count.
+
+### RAW examples
+
+| Goal | Command |
+|------|---------|
+| Enter RAW mode with a 40 kHz carrier and barrier sensor | `m infrared -p raw -f 40 -r barrier` |
+| Record a remote-control signal | `irrx -f remote.air` |
+| Replay the recording | `irtx -f remote.air` |
 
 ### Device demos
 
@@ -3687,71 +3863,100 @@ Receive, record, retransmit IR signals (aIR format)
 ## INFRARED - NEC
 
 -   **Bus:** NEC Infrared (IR) remote control protocol
--   **Connections:** one transmit pin, one receive pin and ground
--   **Output type:** open drain input, push-pull ouput (1.65-5volts)
--  **Maximum voltage:** 5volts
+-   **Connections:** IR LED transmitter, one receive sensor, and ground
+-   **Carrier:** 38 kHz fixed
+-   **Maximum voltage:** 5 volts
 
-{{% alert context="info" %}}
-Infrared is a mode for sending and receiving infrared signals. The Bus Pirate can send and receive  RC5 and NEC protocols, and raw IR signals. Compatible with the [IR Toy v3 plank]({{% relref "/docs/overview/infrared-toy-v3/" %}}).
-{{% /alert %}}
+Select NEC with:
 
-### Connections
+```text
+m infrared -p nec [-r barrier|38k_demod|56k_demod]
+```
 
-| Bus Pirate | Direction                     | Circuit | Description   |
-|------------|--------------------------|---------|---------------|
-| BARR (IO3) | <font size="+2">←</font> | 38K BARRIER      | 38kHz IR barrier receiver |
-| IRTX (IO4) | <font size="+2">→</font> | TRANSMIT      | IR transmitter LED |
-| 38K (IO5) |<font size="+2">←</font> | 38K DEMODULATOR      | 36-40kHz IR demodulator |
-| 56K (IO7) |<font size="+2">←</font> | 56K DEMODULATOR      | 56kHz IR demodulator |
-<!-- | LERN (IO1) | <font size="+2">←</font> | LEARNER      | 20-60kHz IR learner receiver  |-->
+Standard NEC frames contain an 8-bit address, inverted address, 8-bit command, and inverted command. Extended NEC's 16-bit address form is not accepted by the decoder.
 
-### Configuration options
+### Receiving NEC
 
-{{< termfile source="static/snippets/cmdref-mode-infrared-config.html" >}}
+Received frames are printed as:
 
-### Bus commands
+```text
+(0x<frame>) Address: <decimal> (0x<hex>) Command: <decimal> (0x<hex>)
+```
 
-{{% readfile "/_common/other-commands.md" %}}
+Example:
 
+```text
+(0xf708fb04) Address: 4 (0x04) Command: 8 (0x08)
+```
 
-### Device demos
+Frames whose inverted address or command bytes do not match are silently discarded.
 
-- [Infrared Remote Controls]({{% relref "/docs/devices/infrared-remote-control/" %}})
+### Sending NEC
 
+Each bus value sends one NEC frame. The upper byte of the 16-bit value is the address and the lower byte is the command; inverted bytes are generated automatically.
+
+| Goal | Command |
+|------|---------|
+| Address 4, command 8 | `0x0408` |
+| Address 0, command 0x45, sent 3 times | `0x0045:3` |
 
 ## INFRARED - RC5
 
 -   **Bus:** RC5 Infrared (IR) remote control protocol
--   **Connections:** one transmit pin, one receive pin and ground
--   **Output type:** open drain input, push-pull ouput (1.65-5volts)
--  **Maximum voltage:** 5volts
+-   **Connections:** IR LED transmitter, one receive sensor, and ground
+-   **Carrier:** 36 kHz fixed
+-   **Maximum voltage:** 5 volts
 
-{{% alert context="info" %}}
-Infrared is a mode for sending and receiving infrared signals. The Bus Pirate can send and receive  RC5 and NEC protocols, and raw IR signals. Compatible with the [IR Toy v3 plank]({{% relref "/docs/overview/infrared-toy-v3/" %}}).
-{{% /alert %}}
+Select RC5 with:
 
-### Connections
+```text
+m infrared -p rc5 [-r barrier|38k_demod|56k_demod]
+```
 
-| Bus Pirate | Direction                     | Circuit | Description   |
-|------------|--------------------------|---------|---------------|
-| BARR (IO3) | <font size="+2">←</font> | 38K BARRIER      | 38kHz IR barrier receiver |
-| IRTX (IO4) | <font size="+2">→</font> | TRANSMIT      | IR transmitter LED |
-| 38K (IO5) |<font size="+2">←</font> | 38K DEMODULATOR      | 36-40kHz IR demodulator |
-| 56K (IO7) |<font size="+2">←</font> | 56K DEMODULATOR      | 56kHz IR demodulator |
-<!-- | LERN (IO1) | <font size="+2">←</font> | LEARNER      | 20-60kHz IR learner receiver  |-->
+RC5 frames are 14-bit Manchester-encoded values:
 
-### Configuration options
+```text
+S1 S2 T A4 A3 A2 A1 A0 C5 C4 C3 C2 C1 C0
+```
 
-{{< termfile source="static/snippets/cmdref-mode-infrared-config.html" >}}
+### Receiving RC5
 
-### Bus commands
+Received frames are printed as:
 
+```text
+(0x<frame>) SB1:<0|1> SB2:<0|1> Toggle:<0|1> Address: <decimal> (0x<hex>) Command: <decimal> (0x<hex>)
+```
 
-{{% readfile "/_common/other-commands.md" %}}
+Example:
 
-### Device demos
+```text
+(0x300c) SB1:1 SB2:1 Toggle:0 Address: 0 (0x00) Command: 12 (0x0c)
+```
 
-- [Infrared Remote Controls]({{% relref "/docs/devices/infrared-remote-control/" %}})
+Frames with invalid Manchester encoding are discarded.
+
+### Sending RC5
+
+| Bits | Field | Range | Description |
+|------|-------|-------|-------------|
+| 11 | Toggle | 0-1 | Flip for a subsequent press of the same key. |
+| 10:6 | Address | 0-31 | Five-bit device address. |
+| 5:0 | Command | 0-63 | Six-bit command. |
+| 13:12 | Start bits | — | Forced to 1 automatically. |
+
+The value to write is:
+
+```text
+(toggle << 11) | (address << 6) | command
+```
+
+| Goal | Command |
+|------|---------|
+| Address 0, command 12 | `0x000c` |
+| Same command with toggle set | `0x080c` |
+| Address 5, command 16 | `0x0150` |
+
+Extended RC5 commands from 64-127 cannot be transmitted.
 
 ## JTAG
 -   **Bus:** JTAG
