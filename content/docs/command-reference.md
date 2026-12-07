@@ -3958,6 +3958,273 @@ The value to write is:
 
 Extended RC5 commands from 64-127 cannot be transmitted.
 
+## Universal Programmer (UP)
+
+-   **Mode:** Universal Programmer adapter plank
+-   **Connections:** all eight Bus Pirate I/O pins, VOUT, and the 32-pin ZIF socket
+-   **Typical interface:** SPI at 10.5 MHz, mode 3, 8-bit data
+-   **Targets:** supported parallel EPROM/mask-ROM, SRAM/DRAM, logic ICs, LED displays, 8-pin SPI ROMs, and 8-pin PICs
+
+The [Universal Programmer plank]({{< relref "/docs/overview/universal-programmer-plank/" >}}) uses two MCP23S17 I/O expanders to drive and read the 32-pin ZIF socket. UP mode provides commands for adapter diagnostics, buffer management, memory operations, logic tests, display tests, SPI-ROM identification, and PIC identification.
+
+{{% alert context="warning" %}}
+UP mode is experimental. Confirm the device type, orientation, pinout, Vcc, and Vpp in its datasheet before placing or powering a chip. The firmware currently does not automatically enable VOUT when entering this mode.
+{{% /alert %}}
+
+### Entering and leaving UP mode
+
+Power VOUT before entering UP mode. For the normal adapter supply:
+
+```text
+W 5
+m up
+```
+
+UP has no interactive setup options. Mode entry:
+
+1. Configures 10.5 MHz SPI, CPOL 1, CPHA 1, 8-bit transfers.
+2. Claims and labels all eight Bus Pirate I/O pins.
+3. Allocates the 128 KB shared programmer buffer.
+4. Resets the expanders, disables socket pull-ups, makes all socket pins inputs, and turns Vcc/Vpp off.
+
+{{% alert context="danger" %}}
+Leaving UP mode resets the adapter, shuts down the SPI interface, frees the 128 KB buffer, and disables VOUT. Save required data with `buffer write` first.
+{{% /alert %}}
+
+### UP pin labels
+
+| Pin | Label | Direction | Function |
+|-----|-------|-----------|----------|
+| IO0 | `Vcc` | Input | Vcc rail voltage sense |
+| IO1 | `Vpp` | Input | Vpp rail voltage sense |
+| IO2 | `VccH` | Output | Select high Vcc level |
+| IO3 | `VppH` | Output | Select high Vpp level |
+| IO4 | `MISO` | Input | SPI data from the I/O expanders |
+| IO5 | `CS` | Output | I/O expander chip select |
+| IO6 | `CLK` | Output | SPI clock |
+| IO7 | `MOSI` | Output | SPI data to the I/O expanders |
+
+The adapter's Vcc and Vpp rails have off, normal, and high states. `test volts` allows the high-level settings to be checked and adjusted before programming.
+
+### Before using the programmer
+
+- Commands that operate on a device check that VOUT/Vref is powered.
+- Every operation that powers a chip shows its socket placement and asks for confirmation. Press `y` to continue; any other key aborts.
+- Short flags are case-insensitive. Long flags are case-sensitive.
+- `eprom`, `ram`, and `display` type names are case-insensitive. `logicic` names are matched exactly.
+- Place devices with fewer than 32 pins at the bottom of the socket, toward `IO16`/`IO17`, with pin 1 at the left.
+- Use `eprom -q` to replace the socket diagram with a one-line placement summary. That quiet setting is reused by later placement diagrams in UP mode.
+
+### Mode commands
+
+| Command | Description |
+|---------|-------------|
+| `test` | Adapter hardware and voltage tests |
+| `buffer` | Read, write, inspect, clear, and checksum the 128 KB programmer buffer |
+| `eprom` | Read, identify, blank-check, verify, and program supported parallel EPROM/mask-ROM devices |
+| `ram` | Test supported DRAM and SRAM devices |
+| `logicic` | Test supported 74xx/40xx and other logic ICs |
+| `display` | Exercise supported LED displays |
+| `spirom` | Read the manufacturer/JEDEC ID of an 8-pin SPI ROM |
+| `pic` | Read the user/device ID of an 8-pin PIC using high-voltage ICSP |
+
+### ```test``` adapter self-test
+
+```text
+test hw
+test volts
+```
+
+| Action | Purpose |
+|--------|---------|
+| `hw` | Checks adapter I/O and pull-ups and exercises Vcc/Vpp switching. Remove all devices first. The output test advances through `IO01`-`IO32`; the input test asks for each pin to be touched to ground. |
+| `volts` | Switches the Vcc and Vpp rails to their high levels and continuously reports the sensed voltages. Disconnect the chip while adjusting the adapter's VccH and VppH levels. Press a key to finish. |
+
+Both actions accept `-h` / `--help`.
+
+### ```buffer``` programmer buffer
+
+```text
+buffer [read|write|crc|clear|show|hexread|testfill]
+       [-f <file>] [-o <offset>] [-s <file offset>]
+       [-l <length>] [-b <byte>] [-h]
+```
+
+The 128 KB buffer is shared with EPROM operations: `eprom read` fills it, and `eprom write`/`eprom verify` use it as their source.
+
+| Action | Purpose |
+|--------|---------|
+| `read` | Read a binary file into the buffer. `-f` is required. Use `-s` for the file offset and `-o` for the buffer offset. |
+| `write` | Write `-l` bytes from buffer offset `-o` to a new file. `-f` is required; an existing file is not overwritten. |
+| `hexread` | Load an Intel HEX file. Data, EOF, and extended segment/linear address records are supported and checksums are verified. |
+| `show` | Hex and ASCII display of `-l` bytes beginning at `-o`. |
+| `crc` | Print CRC16, CRC32, alternate CRC32, CRC32C, and ZIP CRC for the selected range. |
+| `clear` | Fill the selected range with `-b`, default `0x00`. |
+| `testfill` | Fill the selected range with the address-based test pattern. |
+
+| Short | Long | Argument | Description |
+|:-----:|------|:--------:|-------------|
+| `-f` | `--file` | `<file>` | 8.3 file name for file actions. |
+| `-o` | `--offset` | `<addr>` | Buffer offset. Default 0. |
+| `-s` | `--skip` | `<addr>` | File offset for `read`. Default 0. |
+| `-l` | `--length` | `<count>` | Byte count. Default 131072. |
+| `-b` | `--byte` | `<value>` | Fill byte for `clear`. Default `0x00`. |
+| `-h` | `--help` | — | Show help. |
+
+Offsets and lengths accept decimal, hexadecimal, or binary values. The offset and selected length must remain within the 128 KB buffer.
+
+Examples:
+
+```text
+buffer read -f c64basic.bin
+buffer read -f rom.bin -s 0x400 -o 0x100 -l 1024
+buffer show -o 0x1FF0 -l 32
+buffer write -f dump.bin -l 8192
+buffer clear -b 0xff
+buffer crc -l 32768
+```
+
+### ```eprom``` 27xx/23xx memory
+
+```text
+eprom [read|readid|write|blank|verify]
+      [-t <device>] [-p <page>] [-w <us>] [-q] [-d] [-h]
+```
+
+| Action | Purpose |
+|--------|---------|
+| `read` | Read a supported chip into the buffer. |
+| `readid` | Read the manufacturer and device ID using the 12.5 V A9 ID mode. Use `-p 24`, `-p 28`, or `-p 32` for the package pin count. |
+| `write` | Program the device from the buffer and verify each byte. |
+| `blank` | Check that the whole device reads `0xFF`. |
+| `verify` | Compare the device with the buffer. |
+
+| Short | Long | Argument | Description |
+|:-----:|------|:--------:|-------------|
+| `-t` | `--type` | `<device>` | Device type. Required except for `readid`. |
+| `-p` | `--page` | `<page>` | 128 KB page for multi-page devices, or pin count for `readid`. Default 0. |
+| `-w` | `--pulse` | `<us>` | Programming pulse width. Default 100 µs. |
+| `-q` | `--quiet` | — | Use a one-line chip-placement summary. |
+| `-d` | `--debug` | — | Print every socket pin state. This is very slow. |
+| `-h` | `--help` | — | Show help. |
+
+Supported device database:
+
+| Type | Capacity | Pins | Program support | Notes |
+|------|----------|------|-----------------|-------|
+| `2764`, `27C64` | 8 KB | 28 | Yes | `/PGM` plus 3× overprogram |
+| `27128`, `27C128` | 16 KB | 28 | Yes | `/PGM` |
+| `27256`, `27C256` | 32 KB | 28 | Yes | Pulse on `/CE` |
+| `27512`, `27C512` | 64 KB | 28 | Yes | Vpp on `/OE` |
+| `27010`, `27C010` | 128 KB | 32 | Yes | `/PGM` |
+| `27020`, `27C020` | 256 KB | 32 | Yes | Two 128 KB pages |
+| `27040`, `27C040` | 512 KB | 32 | No | Four pages; currently read/verify use only |
+| `27080`, `27C080` | 1 MB | 32 | No | Eight pages; currently read/verify use only |
+| `2332LL`, `2332LH`, `2332HL`, `2332HH` | 4 KB | 24 | No | Mask ROM; chip-select polarity encoded in suffix |
+| `2364L`, `2364H` | 8 KB | 24 | No | Mask ROM; chip-select polarity encoded in suffix |
+
+For 23xx mask ROMs, `L` selects active-low chip select and `H` selects active-high chip select:
+
+| Type | CS1 (IO24) | CS2 (IO25) |
+|------|------------|------------|
+| `2332LL` | Active low | Active low |
+| `2332LH` | Active high | Active low |
+| `2332HL` | Active low | Active high |
+| `2332HH` | Active high | Active high |
+| `2364L` | Active low | — |
+| `2364H` | Active high | — |
+
+Before `write` or `readid`, set and verify the required Vpp. The command prints the measured Vcc and Vpp before programming.
+
+Examples:
+
+```text
+eprom readid -p 28
+eprom blank -t 27c256
+eprom read -t 27c256
+buffer read -f rom.bin -l 32768
+eprom write -t 27c256 -w 100
+eprom verify -t 27c256
+eprom read -t 27c020 -p 1
+```
+
+### ```ram``` DRAM and SRAM test
+
+```text
+ram test <device> [-h]
+```
+
+Tests supported DRAM and SRAM devices with deterministic patterns and reports each result as `OK` or `NOK`.
+
+| Device | Type | Organization | Pins |
+|--------|------|--------------|------|
+| `4164` | DRAM | 64K × 1 | 16 |
+| `41256` | DRAM | 256K × 1 | 16 |
+| `6264` | SRAM | 8K × 8 | 28 |
+| `62256` | SRAM | 32K × 8 | 28 |
+| `621024` | SRAM | 128K × 8 | 32 |
+
+Example:
+
+```text
+ram test 62256
+```
+
+### ```logicic``` logic IC test
+
+```text
+logicic test <device> [-h]
+```
+
+Runs the device's stored logic test vectors. Vcc and ground placement come from the vector definition. Each pass is reported as `Pass n OK` or `Pass n Not OK`.
+
+If the exact device name is not found, supported types are listed by pin count:
+
+| Pins | Examples |
+|------|----------|
+| 14 | `4000`, `4001`, `4011`, `7400` |
+| 16 | `4008`, `4015` |
+| 20 | `74240`, `74244` |
+| 24 | `4067`, `4514` |
+| 28 | `906114` |
+| 40 | `6821`, `82C55A-5(OKI)` |
+
+Device names are matched exactly, including case.
+
+### ```display``` LED display test
+
+```text
+display test <device> [-h]
+```
+
+| Device | Description | Pins | Test |
+|--------|-------------|------|------|
+| `dl1414` | Four-character, 16-segment intelligent alphanumeric display | 12 | Displays every printable character on all four digits. |
+| `til305` | 5×7 dot-matrix LED display | 14 | Lights the LEDs one at a time. |
+
+### ```spirom``` 8-pin SPI ROM ID
+
+```text
+spirom readid [-h]
+```
+
+Reads and prints the `0x90` manufacturer/device ID and the `0x9F` JEDEC ID. For full SPI flash read, write, erase, and SFDP operations, use the `flash` command in SPI mode.
+
+### ```pic``` 8-pin PIC ID
+
+```text
+pic readid [-h]
+```
+
+Uses high-voltage ICSP with Vpp on MCLR to enter programming mode and print the PIC's user IDs, device ID, and revision.
+
+### UP limitations
+
+- General bus syntax is not a supported UP programming interface. The `[`, `]`, `r`, numeric-write, and macro handlers are unfinished template behavior and must not be used for device operations.
+- `eprom write` does not support 27040/27080 or 23xx mask-ROM devices.
+- Larger devices are processed one 128 KB page at a time.
+- The buffer is released when UP mode is left.
+
 ## JTAG
 -   **Bus:** JTAG
 -   **Connections:** varries
