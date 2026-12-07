@@ -200,8 +200,9 @@ The Bus Pirate starts in HiZ mode, a safe mode with all outputs disabled. The ``
 {{< termfile  source="static/snippets/cmdref-mode-short.html" >}} 
 
 An optional mode parameter can be specified to skip the mode menu. For example, ```m i2c``` selects I2C mode. 
-- ```m <mode>``` - change bus mode without showing the menu.
+- ```m <mode>``` - change bus mode, show setting menu options.
 - ```m <mode> <primary-flag> <value>``` - configure the mode directly and skip its setup questions.
+- ```m <mode> -short-flag=value``` - use the short form; omitted secondary options use their documented defaults.
 - ```m <mode> --long-flag=value``` - use the long form; omitted secondary options use their documented defaults.
 - ```m <mode> -h``` - show the mode's setup flags, values, and defaults.
 
