@@ -133,7 +133,28 @@ The latest help for commands and modes is available in the help menu. This will 
 
 {{< termfile  source="static/snippets/cmdref-help-mode.html" >}}
 
-- ```help mode``` or ```? mode``` - show the help menu with all available commands and options for the current mode.
+- `help mode` or `? mode` - show the commands available in the current mode.
+- `m -h` - list the available mode names.
+- `m <mode> -h` - show the short flags, long flags, allowed values, and defaults for that mode's direct configuration.
+
+Modes can be entered interactively with `m <mode>`, or configured directly without the setup menu:
+
+```text
+m <mode> <primary-flag> <value> [additional-flags]
+```
+
+The primary flag is normally the mode speed, frequency, device, or protocol. Supplying it selects direct command-line setup; omitted secondary flags use the defaults shown below and by `m <mode> -h`.
+
+Examples:
+
+```text
+m uart -b 115200 -p even
+m spi --speed 100 --polarity idle_high
+m i2c -s 400 -c on
+m led --device apa102
+```
+
+Long and short forms are equivalent. Short flags are case-insensitive; long flag names are case-sensitive. Use `--flag value` or `--flag=value`.
 
 ### Command help
 
@@ -180,6 +201,9 @@ The Bus Pirate starts in HiZ mode, a safe mode with all outputs disabled. The ``
 
 An optional mode parameter can be specified to skip the mode menu. For example, ```m i2c``` selects I2C mode. 
 - ```m <mode>``` - change bus mode without showing the menu.
+- ```m <mode> <primary-flag> <value>``` - configure the mode directly and skip its setup questions.
+- ```m <mode> --long-flag=value``` - use the long form; omitted secondary options use their documented defaults.
+- ```m <mode> -h``` - show the mode's setup flags, values, and defaults.
 
 ### ```l/L``` Set MSB/LSB first
 {{< termfile  source="static/snippets/cmdref-l.html" >}} 
@@ -1711,6 +1735,14 @@ HiZ is the default Bus Pirate mode. It is a safe mode: all outputs and hardware 
 
 To change into a protocol mode, use the [```m``` command]({{% relref "/docs/command-reference/#m-set-bus-mode" %}}).
 
+### Configuration options
+
+HiZ is the non-configurable safe state. Enter it with `m hiz`; it has no short or long mode-setup flags.
+
+| Short | Long | Values | Description |
+|:-----:|------|--------|-------------|
+| — | — | None | HiZ has no mode configuration flags. |
+
 {{% alert context="info" %}}
 HiZ is a safe mode. If something goes wrong with your target device, switch to safe mode to disable all outputs and hardware.
 {{% /alert %}}
@@ -1724,6 +1756,14 @@ HiZ is a safe mode. If something goes wrong with your target device, switch to s
 -   **Maximum voltage:** 5volts
 
 1-Wire is a single wire bus for low speed interfaces.
+
+### Configuration options
+
+1-Wire has no mode-setup flags. Use `m 1wire` (or select 1-Wire in the `m` menu). Run `m 1wire -h` for command help; protocol-specific commands have their own flags.
+
+| Short | Long | Values | Description |
+|:-----:|------|--------|-------------|
+| — | — | None | 1-Wire has no mode configuration flags. |
 
 ### Pull-up resistors
 
@@ -2021,6 +2061,21 @@ device transmit pin (TX).
 
 {{< termfile source="static/snippets/cmdref-mode-uart-config.html" >}}
 
+Configure without prompts by supplying the primary `-b` / `--baud` flag. Omitted options use the defaults below.
+
+```text
+m uart -b 115200 [-d 8] [-p none] [-s 1] [-f off] [-i normal]
+```
+
+| Short | Long | Values | Description |
+|:-----:|------|--------|-------------|
+| `-b` | `--baud` | 1-7,372,800 baud, default 115,200 | UART baud rate; this is the primary direct-setup flag. |
+| `-d` | `--databits` | 5-8, default 8 | Number of data bits. |
+| `-p` | `--parity` | `none` (default), `even`, `odd`; also accepts `n`, `e`, `o` | Parity mode. |
+| `-s` | `--stopbits` | `1` (default), `2` | Number of stop bits. |
+| `-f` | `--flow` | `off` (default), `rts` | Hardware flow-control mode. |
+| `-i` | `--invert` | `normal` (default), `invert` | Signal polarity. |
+
 ### Bus commands
 
 |Command| Description  |
@@ -2124,6 +2179,20 @@ Half-duplex UART is a common serial UART, but receive and transmit share a singl
 
 {{< termfile source="static/snippets/cmdref-mode-hduart-config.html" >}}
 
+Configure without prompts by supplying the primary `-b` / `--baud` flag.
+
+```text
+m hduart -b 115200 [-d 8] [-p none] [-s 1] [-l master]
+```
+
+| Short | Long | Values | Description |
+|:-----:|------|--------|-------------|
+| `-b` | `--baud` | 1-1,000,000 baud, default 115,200 | Half-duplex UART baud rate; this is the primary direct-setup flag. |
+| `-d` | `--databits` | 5-8, default 8 | Number of data bits. |
+| `-p` | `--parity` | `none` (default), `even`, `odd`; also accepts `n`, `e`, `o` | Parity mode. |
+| `-s` | `--stopbits` | `1` (default), `2` | Number of stop bits. |
+| `-l` | `--listen` | `master` (default), `listen` | Drive the bus as controller, or listen-only. |
+
 ### Pull-up resistors
 
 Half-duplex UART is an open-collector bus, it requires pull-up resistors to hold the data line high to create the data '1'. The Bus Pirate doesn't output high, it only pulls low. Without pull-up resistors there can never be a '1'. 
@@ -2215,6 +2284,17 @@ Use ```bridge -h``` to see the latest options and features.
 ### Configuration options
 
 {{< termfile source="static/snippets/cmdref-mode-i2c-config.html" >}}
+
+Configure without prompts by supplying the primary `-s` / `--speed` flag.
+
+```text
+m i2c -s 400 -c off
+```
+
+| Short | Long | Values | Description |
+|:-----:|------|--------|-------------|
+| `-s` | `--speed` | 1-1,000 kHz, default 400 | I2C clock speed; this is the primary direct-setup flag. |
+| `-c` | `--clockstretch` | `off` (default), `on` | Enable or disable clock stretching. |
 
 ### Pull-up resistors
 
@@ -3170,6 +3250,20 @@ Looking for something like SPI, but with individual control over the clock and d
 
 {{< termfile source="static/snippets/cmdref-mode-spi-config.html" >}}
 
+Configure without prompts by supplying the primary `-s` / `--speed` flag.
+
+```text
+m spi -s 100 -d 8 -o idle_low -a leading -c high
+```
+
+| Short | Long | Values | Description |
+|:-----:|------|--------|-------------|
+| `-s` | `--speed` | 1-625,000 kHz, default 100 | SPI clock speed; this is the primary direct-setup flag. |
+| `-d` | `--databits` | 4-8, default 8 | Bits per transfer. |
+| `-o` | `--polarity` | `idle_low` (default), `idle_high` | Clock polarity / CPOL. |
+| `-a` | `--phase` | `leading` (default), `trailing` | Clock phase / CPHA. |
+| `-c` | `--csidle` | `low`, `high` (default) | Chip-select idle level. |
+
 ### Bus commands
 
 |Command|Description|
@@ -3652,6 +3746,15 @@ Flags pass file names and other settings.
 
 {{< termfile source="static/snippets/cmdref-mode-2wire-config.html" >}}
 
+Configure without prompts by supplying the primary `-s` / `--speed` flag.
+
+```text
+m 2wire -s 400
+```
+
+| Short | Long | Values | Description |
+|:-----:|------|--------|-------------|
+| `-s` | `--speed` | 1-1,000 kHz, default 400 | Clock speed; this is the primary direct-setup flag. |
 
 ### Pull-up resistors
 
@@ -3826,6 +3929,17 @@ Flags pass file names and other settings to the command.
 
 {{< termfile source="static/snippets/cmdref-mode-3wire-config.html" >}}
 
+Configure without prompts by supplying the primary `-s` / `--speed` flag.
+
+```text
+m 3wire -s 100 -c high
+```
+
+| Short | Long | Values | Description |
+|:-----:|------|--------|-------------|
+| `-s` | `--speed` | 1-3,900 kHz, default 100 | Clock speed; this is the primary direct-setup flag. |
+| `-c` | `--csidle` | `low`, `high` (default) | Chip-select idle level. |
+
 ### Bus commands
 
 |Command|Description|
@@ -3863,6 +3977,14 @@ Flags pass file names and other settings to the command.
 {{% alert context="info" %}}
 DIO is a mode with no specific protocol. All the Bus Pirate pins are free for use as [input/ouputs]({{% relref "/docs/command-reference/#aa-auxiliary-pin-control-lowhighread" %}}), [frequency generators]({{% relref "/docs/command-reference/#gg-frequency-generator" %}}), [frequency measurement]({{% relref "/docs/command-reference/#ff-measure-frequency" %}}), etc.
 {{% /alert %}} 
+
+### Configuration options
+
+DIO has no mode-setup flags. Use `m dio` and then configure individual pins with the pin-control, frequency-generator, and bus commands below.
+
+| Short | Long | Values | Description |
+|:-----:|------|--------|-------------|
+| — | — | None | DIO has no mode configuration flags. |
 
 {{< term "Bus Pirate [/dev/ttyS0]" >}}
 <span style="color:rgb(150,203,89)">DIO></span>&nbsp;> 0xff
@@ -3921,6 +4043,16 @@ LEDs are power hungry, up to 60mA each at full brightness. The programmable powe
 
 {{< termfile source="static/snippets/cmdref-mode-led-config.html" >}}
 
+Select the device directly with the primary `-d` / `--device` flag:
+
+```text
+m led -d ws2812
+```
+
+| Short | Long | Values | Description |
+|:-----:|------|--------|-------------|
+| `-d` | `--device` | `ws2812` (default), `apa102`, `onboard` | LED device/protocol; this is the primary direct-setup flag. |
+
 ### Bus commands
 
 |Command|Description|
@@ -3964,6 +4096,16 @@ LEDs are power hungry, up to 60mA each at full brightness. The programmable powe
 ### Configuration options
 
 {{< termfile source="static/snippets/cmdref-mode-led-config.html" >}}
+
+Select the device directly with the primary `-d` / `--device` flag:
+
+```text
+m led -d apa102
+```
+
+| Short | Long | Values | Description |
+|:-----:|------|--------|-------------|
+| `-d` | `--device` | `ws2812` (default), `apa102`, `onboard` | Select APA102 by using `apa102`; `onboard` controls the onboard LEDs. |
 
 ### Bus commands
 
@@ -4012,7 +4154,7 @@ Infrared mode sends and receives **RAW** (aIR mark/space timing), **NEC**, and *
 m infrared [-p raw|nec|rc5] [-f <kHz>] [-r barrier|38k_demod|56k_demod] [-h]
 ```
 
-With no flags, `m infrared` opens the interactive setup and may offer the settings saved in `bpirrxtx.bp`.
+With no flags, `m infrared` opens the interactive setup and may offer the settings saved in `bpirrxtx.bp`. To skip that menu, supply the primary `-p` / `--protocol` flag; omitted receive-sensor and frequency values use their defaults.
 
 | Short | Long | Argument | Description |
 |:-----:|------|:--------:|-------------|
@@ -4150,6 +4292,14 @@ Select NEC with:
 m infrared -p nec [-r barrier|38k_demod|56k_demod]
 ```
 
+`-p` / `--protocol` is the primary flag that skips the setup menu. The `-f` frequency flag is accepted by the mode parser but is ignored for NEC, which uses a fixed 38 kHz carrier.
+
+| Short | Long | Values | Description |
+|:-----:|------|--------|-------------|
+| `-p` | `--protocol` | `nec` | Select NEC and enable direct configuration. |
+| `-r` | `--rxsensor` | `barrier`, `38k_demod` (default), `56k_demod` | Select the receive sensor. |
+| `-f` | `--freq` | 20-60 kHz | Parsed for mode consistency but ignored; NEC uses 38 kHz. |
+
 Standard NEC frames contain an 8-bit address, inverted address, 8-bit command, and inverted command. Extended NEC's 16-bit address form is not accepted by the decoder.
 
 ### Receiving NEC
@@ -4189,6 +4339,14 @@ Select RC5 with:
 ```text
 m infrared -p rc5 [-r barrier|38k_demod|56k_demod]
 ```
+
+`-p` / `--protocol` is the primary flag that skips the setup menu. The `-f` frequency flag is accepted by the mode parser but is ignored for RC5, which uses a fixed 36 kHz carrier.
+
+| Short | Long | Values | Description |
+|:-----:|------|--------|-------------|
+| `-p` | `--protocol` | `rc5` | Select RC5 and enable direct configuration. |
+| `-r` | `--rxsensor` | `barrier`, `38k_demod` (default), `56k_demod` | Select the receive sensor. |
+| `-f` | `--freq` | 20-60 kHz | Parsed for mode consistency but ignored; RC5 uses 36 kHz. |
 
 RC5 frames are 14-bit Manchester-encoded values:
 
@@ -4254,10 +4412,18 @@ Power VOUT before entering UP mode. For the normal adapter supply:
 
 ```text
 W 5
-m up
+m uniprog
 ```
 
-UP has no interactive setup options. Mode entry:
+### Configuration options
+
+UP has no mode-setup flags and no interactive setup questions. Enter it with `m uniprog`; configure operations with the mode-specific command flags documented below.
+
+| Short | Long | Values | Description |
+|:-----:|------|--------|-------------|
+| — | — | None | UP mode has no mode configuration flags. |
+
+Mode entry:
 
 1. Configures 10.5 MHz SPI, CPOL 1, CPHA 1, 8-bit transfers.
 2. Claims and labels all eight Bus Pirate I/O pins.
@@ -4512,6 +4678,14 @@ Uses high-voltage ICSP with Vpp on MCLR to enter programming mode and print the 
 JTAG mode is **NOT** for working directly with JTAG devices (yet!). JTAG mode hosts [blueTag](https://github.com/Aodrulez/blueTag), an open source JTAG and SWD pin finder.
 {{% /alert %}}
 
+### Configuration options
+
+JTAG has no mode-setup flags. Enter it with `m jtag`. The `bluetag` command configures each scan with its own short flags.
+
+| Short | Long | Values | Description |
+|:-----:|------|--------|-------------|
+| — | — | None | JTAG has no mode configuration flags. |
+
 ### ```bluetag``` JTAG & SWD pinout finder
 
 {{< asciicast src="/screencast/bluetag-jtag-demo.json" poster="npt:0:23"  idleTimeLimit=2 autoPlay=false >}}
@@ -4605,6 +4779,14 @@ The Bus Pirate can find its own SWD pins. Connect IO0-IO2 to the three debug pin
 PS2 mode sniffs the traffic between a PS/2 keyboard and the PC it is plugged into, or takes the place of the PC and sends commands to the keyboard with bus syntax. Use it with the [PS/2 & USB Keyboard Sniffer adapter plank]({{% relref "/docs/overview/ps2-usb-sniffer-adapter/" %}}).
 {{% /alert %}}
 
+### Configuration options
+
+PS/2 has no mode-setup flags. Use `m ps2`, then choose host operation through bus syntax or start the `sniff` command.
+
+| Short | Long | Values | Description |
+|:-----:|------|--------|-------------|
+| — | — | None | PS/2 has no mode configuration flags. |
+
 ### Connections
 
 | Bus Pirate | Direction | Circuit | Description |
@@ -4652,6 +4834,14 @@ Bus syntax makes the Bus Pirate the keyboard's only host, so nothing may be plug
 USB mode sniffs the traffic between a USB keyboard and the PC it is plugged into. Use it with the [PS/2 & USB Keyboard Sniffer adapter plank]({{% relref "/docs/overview/ps2-usb-sniffer-adapter/" %}}).
 {{% /alert %}}
 
+### Configuration options
+
+USB has no mode-setup flags. Use `m usb`, then configure capture behavior inside the interactive `sniff` command.
+
+| Short | Long | Values | Description |
+|:-----:|------|--------|-------------|
+| — | — | None | USB has no mode configuration flags. |
+
 ### Connections
 
 | Bus Pirate | Direction | Circuit | Description |
@@ -4686,3 +4876,41 @@ IO3 (**RESV**) is used by the sniffer itself, leave it unconnected.
 
 ### Device demos
 - [PS/2 & USB Keyboard Sniffer]({{% relref "/docs/devices/ps2-usb-keyboard/" %}})
+
+## I2S
+
+-   **Bus:** I2S digital audio
+-   **Connections:** three output pins (`DATO`, `CLKO`, `WSO`) and three input pins (`DATI`, `CLKI`, `WSI`)
+-   **Data width:** 16 bits
+-   **Maximum voltage:** 5 volts
+
+I2S mode provides clocked digital-audio output and an input path that can be routed to the output. The `sine` command generates test audio, and `wav` plays a WAV file.
+
+### Connections
+
+| Bus Pirate pin | Label | Direction | Description |
+|----------------|-------|-----------|-------------|
+| IO0 | `DATO` | Output | I2S data output |
+| IO1 | `CLKO` | Output | I2S bit clock output |
+| IO2 | `WSO` | Output | I2S left/right word-select output |
+| IO5 | `DATI` | Input | I2S data input |
+| IO6 | `CLKI` | Output | I2S input bit clock |
+| IO7 | `WSI` | Output | I2S input word select |
+
+### Configuration options
+
+Configure without prompts by supplying the primary `-f` / `--freq` flag.
+
+```text
+m i2s -f 44100 -d 16
+```
+
+| Short | Long | Values | Description |
+|:-----:|------|--------|-------------|
+| `-f` | `--freq` | 4,000-96,000 Hz, default 44,100 | I2S sample rate; this is the primary direct-setup flag. |
+| `-d` | `--databits` | `16` | Data width; 16 bits is currently the only supported value. |
+
+### Mode commands
+
+- `sine [Hz] [-s <seconds>]` generates a sine wave. The output frequency defaults to 1 kHz and duration defaults to 2 seconds.
+- `wav -f <file>` reads a WAV header and plays the file through I2S output.

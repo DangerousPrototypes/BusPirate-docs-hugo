@@ -63,7 +63,7 @@ Use the `test volts` command in UP mode to check the adapter's adjustable VccH a
 ## Typical Workflow
 
 1. Disconnect all devices from the plank.
-2. Run `m up`.
+2. Run `m uniprog`.
 3. Confirm VOUT is powered, then run `test hw` to verify the adapter.
 4. Use `test volts` to check the programming voltage settings.
 5. Place the target in the printed socket position.
