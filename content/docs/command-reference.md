@@ -364,30 +364,6 @@ Useful when connecting to an already running Bus Pirate with a new terminal wind
 |```jep106``` | Lookup 2 byte JEDEC JEP106 vendor ID
 |```toolbar``` | Manage, test, and focus terminal toolbars
 
-### ```toolbar``` Terminal toolbars
-
-The toolbar registry can place several fixed-height toolbars above the command prompt without overwriting normal output. The main statusbar, system statistics, pin watcher, and development test toolbar can be enabled together.
-
-```text
-toolbar list
-toolbar test [height]
-toolbar remove
-toolbar stats
-toolbar pins
-toolbar statusbar
-```
-
-| Action | Description |
-|--------|-------------|
-| `list` | List every registered/active toolbar and its height/position. |
-| `test [height]` | Add a colored development toolbar; height is 1–8 rows and defaults to 2. |
-| `remove` | Remove the development test toolbar. |
-| `stats` | Toggle the one-line system-statistics toolbar. |
-| `pins` | Toggle the two-line pin-watcher toolbar. |
-| `statusbar` | Toggle the four-line main statusbar. |
-
-The command requires ANSI/VT100 color mode. The test toolbar is diagnostic; `stats`, `pins`, and `statusbar` are the user-facing toolbar components.
-
 ### ```w/W``` Power supply (off/ON) 
 {{< termfile  source="static/snippets/cmdref-psuon-menu.html" >}} 
 
@@ -671,6 +647,26 @@ Here are some fun facts about vendor ID numbers:
 - **IF** the bank is greater than 0 vendor ID bit 7 will be 1. Thus vendor IDs in bank 1+ range from 0x81 to 0xff.
 {{% /alert %}}
 
+### ```toolbar``` Terminal toolbars
+
+The toolbar registry can place several fixed-height toolbars below the command prompt without overwriting normal output. The main statusbar, system statistics, pin watcher, and development test toolbar can be enabled together.
+
+```text
+toolbar [list|statusbar|stats|pins|test <height>|remove]
+```
+
+| Action | Description |
+|--------|-------------|
+| `list` | List every registered/active toolbar and its height/position. |
+| `statusbar` | Toggle the four-line main statusbar. |
+| `stats` | Toggle the one-line system-statistics toolbar. |
+| `pins` | Toggle the two-line pin-watcher toolbar. |
+| `test <height>` | Add a colored development toolbar; height is 1–8 rows and defaults to 2. |
+| `remove` | Remove the development test toolbar. |
+
+
+The command requires ANSI/VT100 color mode. `stats`, `pins`, and `statusbar` are the user-facing toolbar components, the test toolbar is diagnostic.
+
 
 ## Disk Commands
 
@@ -809,7 +805,7 @@ Many HEX editor tools allow you to paste HEX values directly. The ```-q``` optio
 edit <file>
 ```
 
-Open an existing text file, or create a new file when it is saved. The fullscreen editor uses the shared 128 KB arena and pauses terminal toolbar updates while it is active.
+Open an existing text file, or create a new file when it is saved. The fullscreen editor uses the shared 128 KB shared "big buffer" and pauses terminal toolbar updates while it is active.
 
 | Key | Action |
 |-----|--------|
@@ -818,7 +814,7 @@ Open an existing text file, or create a new file when it is saved. The fullscree
 | Ctrl-F | Search for text. |
 | F10 | Open the menu bar. |
 
-Files approaching the arena limit are rejected because editor structures and line storage also consume the buffer.
+Files approaching the buffer limit are rejected because editor structures and line storage also consume the buffer.
 
 Examples:
 
@@ -3261,6 +3257,16 @@ Command to read temperature and pressure from a MS5611 sensor.
 
 Command to read light intensity from a [TSL2561 sensor]({{< relref "/docs/devices/tsl2561/">}}).
 
+### ```mpu6050``` Read motion, temperature, and angle
+
+```text
+mpu6050
+```
+
+Initializes and calibrates an MPU6050, then continuously displays temperature, X-axis acceleration, X-axis gyroscope rate, and estimated X-axis angle. Press any key to stop and return to the I2C prompt.
+
+The current command uses a ±2 g accelerometer range and ±500°/s gyroscope range.
+
 ### Device demos
 - [24C02 Smart IC Card]({{% relref "/docs/devices/24c02/" %}})
 - [TCS3472x Color Sensor]({{% relref "/docs/devices/tcs3472x/" %}})
@@ -5034,14 +5040,18 @@ IO3 (**RESV**) is used by the sniffer itself, leave it unconnected.
 ### Device demos
 - [PS/2 & USB Keyboard Sniffer]({{% relref "/docs/devices/ps2-usb-keyboard/" %}})
 
-## I2S
+## I2S (in development)
 
 -   **Bus:** I2S digital audio
 -   **Connections:** three output pins (`DATO`, `CLKO`, `WSO`) and three input pins (`DATI`, `CLKI`, `WSI`)
 -   **Data width:** 16 bits
 -   **Maximum voltage:** 5 volts
 
-I2S mode is an experimental/conditional mode and requires a firmware build with `BP_USE_I2S` enabled. It provides clocked digital-audio output and an input path that can be routed to the output. The `sine` command generates test audio, and `wav` plays a WAV file.
+{{% alert context="warning" %}}
+I2S mode and its commands are still in active development. Command behavior, supported formats, and pin/peripheral details may change.
+{{% /alert %}}
+
+I2S mode provides stereo digital-audio output and microphone/codec input. The current commands support test-tone generation, WAV playback, and a real-time input-to-output loop with optional pitch shifting and echo.
 
 ### Connections
 
@@ -5059,15 +5069,54 @@ I2S mode is an experimental/conditional mode and requires a firmware build with 
 Configure without prompts by supplying the primary `-f` / `--freq` flag.
 
 ```text
-m i2s -f 44100 -d 16
+m i2s -f 44100 -d 16 -g 4
 ```
 
 | Short | Long | Values | Description |
 |:-----:|------|--------|-------------|
 | `-f` | `--freq` | 4,000-96,000 Hz, default 44,100 | I2S sample rate; this is the primary direct-setup flag. |
 | `-d` | `--databits` | `16` | Data width; 16 bits is currently the only supported value. |
+| `-g` | `--gain` | 0-8, default 4 | Microphone gain in +6 dB steps. |
 
 ### Mode commands
 
 - `sine [Hz] [-s <seconds>]` generates a sine wave. The output frequency defaults to 1 kHz and duration defaults to 2 seconds.
 - `wav -f <file>` reads a WAV header and plays the file through I2S output.
+- `loop` streams microphone input to output until a key is pressed.
+
+#### `sine`
+
+```text
+sine [Hz] [-s <seconds>]
+```
+
+| Argument | Description |
+|----------|-------------|
+| `<Hz>` | Tone frequency. Default 1 kHz. |
+| `-s <seconds>` | Playback duration. Default 2 seconds. |
+
+#### `wav`
+
+```text
+wav -f <file>
+```
+
+Reads and prints the RIFF/WAVE header, then sends an audio block to the I2S output. The command currently expects an 8.3 filename and is still under development.
+
+#### `loop`
+
+```text
+loop [-f <Hz>] [-d 16] [-g <0-8>] [-p <semitones>] [-e <milliseconds>]
+```
+
+Streams stereo microphone input to the stereo output until any key is pressed. Command flags override the mode settings only for the duration of the loop.
+
+| Short | Long | Values | Description |
+|:-----:|------|--------|-------------|
+| `-f` | `--freq` | 4,000-96,000 Hz | Temporary sample rate. |
+| `-d` | `--databits` | `16` | Temporary data width. |
+| `-g` | `--gain` | 0-8 | Input gain in +6 dB steps. |
+| `-p` | `--pitch` | -12 to +12 | Pitch shift in semitones; 0 disables it. |
+| `-e` | `--echo` | 1-1,000 ms | Delay/echo time; omitted disables it. |
+
+Pitch and echo use the shared 128 KB buffer. The command rejects effects that would exceed the available buffer, restores the mode sample rate, and releases the allocation on exit.
