@@ -362,7 +362,31 @@ Useful when connecting to an already running Bus Pirate with a new terminal wind
 |```a```/```A```/```@``` | Auxiliary pin control (low/HIGH/input)
 |```logic``` | Logic analyzer control
 |```jep106``` | Lookup 2 byte JEDEC JEP106 vendor ID
+|```toolbar``` | Manage, test, and focus terminal toolbars
 
+### ```toolbar``` Terminal toolbars
+
+The toolbar registry can place several fixed-height toolbars above the command prompt without overwriting normal output. The main statusbar, system statistics, pin watcher, and development test toolbar can be enabled together.
+
+```text
+toolbar list
+toolbar test [height]
+toolbar remove
+toolbar stats
+toolbar pins
+toolbar statusbar
+```
+
+| Action | Description |
+|--------|-------------|
+| `list` | List every registered/active toolbar and its height/position. |
+| `test [height]` | Add a colored development toolbar; height is 1–8 rows and defaults to 2. |
+| `remove` | Remove the development test toolbar. |
+| `stats` | Toggle the one-line system-statistics toolbar. |
+| `pins` | Toggle the two-line pin-watcher toolbar. |
+| `statusbar` | Toggle the four-line main statusbar. |
+
+The command requires ANSI/VT100 color mode. The test toolbar is diagnostic; `stats`, `pins`, and `statusbar` are the user-facing toolbar components.
 
 ### ```w/W``` Power supply (off/ON) 
 {{< termfile  source="static/snippets/cmdref-psuon-menu.html" >}} 
@@ -424,11 +448,11 @@ The voltage report shows the current state of all the Bus Pirate pins and periph
 - ```v``` - Show the power supply voltage report once.
 - ```V``` - Show the power supply voltage report, update continuously. Press any key to exit.
 
-### ```p/P``` Pull-up resistors 
+### ```p/P``` Pull-up resistors (5, 6)
 
 {{< termfile  source="static/snippets/cmdref-p.html" >}}
 
-```p``` and ```P``` toggle the pull-up resistors off and on. Pull-up resistors are required for open collector/open drain bus types such as 1-Wire and I2C.
+```p``` and ```P``` toggle the 10K pull-up resistors off and on. Pull-up resistors are required for open collector/open drain bus types such as 1-Wire and I2C.
 
 - ```P``` - Enable the pull-up resistors.
 - ```p``` - Disable the pull-up resistors.
@@ -439,10 +463,11 @@ The onboard pull-up resistors **are powered through the VREF/VOUT pin of the IO 
 A warning is displayed if there's no voltage on the VREF/VOUT pin. Check the status bar or voltage report ```v``` to verify that a voltage is present on VOUT/VREF.
 {{% /alert %}}
 
-### ```p/P``` Pull-x resistor (7+)
+#### ```p/P``` Pull-x resistor (7+)
 
+```p/P <value> [-d] [-p <pins>]```
 
-```p``` and ```P``` control the programmable pull resistors. Pull-up resistors are required for open collector/open drain bus types such as 1-Wire and I2C.
+On Bus Pirate 7+ ```p``` and ```P``` control the programmable pull-x resistors. Pull-x is a flexible system that allows custom pull-up or pull-down configurations on each IO pin.
 
 - ```P``` - Enable the default 10K pull-ups.
 - ```P 2.2K``` - Select a 2.2K pull resistance.
@@ -451,6 +476,12 @@ A warning is displayed if there's no voltage on the VREF/VOUT pin. Check the sta
 - ```p``` - Disable all programmable pull resistors.
 
 On PullX hardware, available values are `1.3K`, `1.5K`, `1.8K`, `2.2K`, `3.2K`, `4.7K`, `10K`, and `1M`. `-d` selects pull-down instead of pull-up; `-p` selects the IO pins with a digit string. Older hardware keeps the simpler `P` enable / `p` disable behavior.
+
+|Option|Description|
+|------|-----------|
+|`<value>`|Specify the pull resistance value. Available values are `1.3K`, `1.5K`, `1.8K`, `2.2K`, `3.2K`, `4.7K`, `10K`, and `1M`.|
+|`-d`|Select pull-down instead of pull-up.|
+|`-p <pins>`|Select the IO pins with a digit string.|
 
 ### ```g/G``` Frequency generator
 
@@ -586,7 +617,7 @@ Commands a/A/@ are followed by a space and the pin number to control. This is di
 
 ![](/images/docs/fw/logic-command-nav.png)
 
-The ```logic``` command configures the logic analyzer core, and can display logic capture graphs directly in the terminal. It supports the "follow along" logic analyzer mode that triggers each time you send data to a bus. It eliminates the need setup triggers and arm a second tool for debugging. 
+The ```logic``` command configures the logic analyzer core, with optional ANSI logic capture graphs shown in the terminal. It supports the "follow along" logic analyzer mode that triggers each time you send data to a bus. It eliminates the need setup triggers and arm a second tool for debugging. 
 
 The Bus Pirate can be [used as a logic analyzer in multiple ways]({{< relref "/docs/logic-analyzer/logicanalyzer" >}}):
 - [PulseView and the SUMP interface]({{< relref "/docs/logic-analyzer/pulseview-sump" >}})
@@ -611,7 +642,7 @@ logic [-i] [-o <oversample>] [-f <Hz>] [-0 <char>] [-1 <char>] [-d <level>] [-b 
 | `hide` / `show` | Hide or restore the terminal logic toolbar. |
 | `nav` | Enter keyboard navigation for the captured data. |
 | `-i`, `--info` | Show the current logic-analyzer settings. |
-| `-o <rate>`, `--oversample <rate>` | Set oversampling rate. |
+| `-o <rate>`, `--oversample <rate>` | Set oversampling rate. Set this to 4-8x bus speed. |
 | `-f <Hz>`, `--frequency <Hz>` | Set the base sample frequency. |
 | `-0 <char>`, `--lowchar <char>` | Set the displayed low-bit character. |
 | `-1 <char>`, `--highchar <char>` | Set the displayed high-bit character. |
@@ -657,6 +688,8 @@ Linux-like commands are used to navigate the flash storage from the Bus Pirate c
 |```label```|Get or set the disk label|
 |```dump```|Perform multiple reads with the ```r``` command, save to a file|
 |```image```|Display a bitmap image file on the LCD|
+|```edit```|Edit a text file in the fullscreen editor|
+|```hexedit```|Edit a file in the fullscreen hexadecimal editor|
 
 These common commands are supported in the firmware as of this update, but always use ```help``` or ```?``` to see the latest commands available. Add -h to any command for extended help: ```hex -h```.
 
@@ -770,6 +803,53 @@ Many HEX editor tools allow you to paste HEX values directly. The ```-q``` optio
 |```-q```| Quiet mode, no address or ASCII columns. Useful for copying HEX values to a HEX editor.|
 |```-c```| Disable the interactive pager and print all output.|
 
+### ```edit``` Edit a text file
+
+```text
+edit <file>
+```
+
+Open an existing text file, or create a new file when it is saved. The fullscreen editor uses the shared 128 KB arena and pauses terminal toolbar updates while it is active.
+
+| Key | Action |
+|-----|--------|
+| Ctrl-S | Save the file. |
+| Ctrl-Q | Quit; repeat to discard unsaved changes. |
+| Ctrl-F | Search for text. |
+| F10 | Open the menu bar. |
+
+Files approaching the arena limit are rejected because editor structures and line storage also consume the buffer.
+
+Examples:
+
+```text
+edit notes.txt
+edit newfile.txt
+```
+
+### ```hexedit``` Edit a binary file
+
+```text
+hexedit <file>
+```
+
+Open or create a binary file in the fullscreen hexadecimal editor. Small files are loaded for editing; larger files may use read-only paged mode.
+
+| Key/command | Action |
+|-------------|--------|
+| Ctrl-S | Save the file. |
+| Ctrl-Q | Quit immediately. |
+| `h`, `j`, `k`, `l` | Vim-style cursor movement. |
+| `:help` | Show editor commands. |
+| F10 | Open the menu bar. |
+
+Examples:
+
+```text
+hexedit firmware.bin
+hexedit newfile.bin
+```
+
 ## Software support
 
 The Bus Pirate has two USB serial ports. 
@@ -790,7 +870,7 @@ The Bus Pirate has two USB serial ports.
 
 {{< termfile  source="static/snippets/cmdref-binmode.html" >}} 
 
-Use the ```binmode``` command see the currently supported binary modes and to select the active binmode.
+Use the ```binmode``` command to see the currently supported binary modes and to select the active binmode.
 
 - ```binmode``` - show the supported binary modes and prompt for a selection.
 - ```binmode <number>``` - select a binary mode directly, for example ```binmode 2```.
@@ -843,8 +923,6 @@ AsProgrammer dregmod reads, writes, erases and verifies SPI flash and I2C EEPROM
 Bus Pirate includes a collection of electronics-themed games that run directly in a VT100-compatible serial terminal. Use at least an 80×24 terminal with ANSI color, type the command, and press Enter. Most games use **q** to quit.
 
 ### Quick reference
-
-{{% readfile "/_common/terminal-games-summary.md" %}}
 
 The standalone [Terminal Games page]({{< relref "/docs/terminal-games/" >}}) contains the same reference material in a shorter, dedicated page.
 
@@ -1115,6 +1193,10 @@ The gallows are made of soldering iron and copper wire. Incomplete words glow in
 | **Run** | `hangman` |
 | **Controls** | **a-z** to guess, **q** to quit |
 | **Objective** | Guess the word before the drawing is complete |
+
+#### Terminal games summary
+
+{{% readfile "/_common/terminal-games-summary.md" %}}
 
 ## Scripting commands
 
