@@ -195,7 +195,7 @@ The configuration menu currently controls:
 
 - Language.
 - ANSI color mode.
-- ANSI toolbar/statusbar enable or disable.
+- ANSI statusbar enable or disable. Enabling also enables VT100 color mode and initializes the four-row main statusbar.
 - LCD screensaver timeout.
 - LED effect, color, and brightness.
 
@@ -649,7 +649,9 @@ Here are some fun facts about vendor ID numbers:
 
 ### ```toolbar``` Terminal toolbars
 
-The toolbar registry can place several fixed-height toolbars below the command prompt without overwriting normal output. The main statusbar, system statistics, pin watcher, and development test toolbar can be enabled together.
+VT100 toolbars occupy fixed rows at the bottom of the terminal. The four-row main statusbar stays bottommost; optional toolbars stack above it. Up to four toolbars can be active at once.
+
+<!-- Capture: toolbar stacking and scroll-region resizing -->
 
 ```text
 toolbar [list|statusbar|stats|pins|test <height>|remove]
@@ -664,9 +666,23 @@ toolbar [list|statusbar|stats|pins|test <height>|remove]
 | `test <height>` | Add a colored development toolbar; height is 1–8 rows and defaults to 2. |
 | `remove` | Remove the development test toolbar. |
 
+The terminal scroll region shrinks as toolbars are added, so command output scrolls above them without overwriting their rows. `list` reports each active toolbar's height and terminal rows.
 
-The command requires ANSI/VT100 color mode. `stats`, `pins`, and `statusbar` are the user-facing toolbar components, the test toolbar is diagnostic.
+| Toolbar | Rows | Content |
+|---------|-----:|---------|
+| `statusbar` | 4 | PSU, pin, and mode state |
+| `stats` | 1 | System statistics |
+| `pins` | 2 | Live pin values and labels |
 
+At an empty prompt, press `Tab` to focus a focusable toolbar. `Tab` cycles focusable toolbars, `Esc` or `Ctrl-C` returns to the prompt, and other keys are sent to the focused toolbar. Currently, the logic-analyzer toolbar is focusable.
+
+<!-- Capture: logic toolbar focus and navigation -->
+
+Fullscreen applications pause toolbar updates while they own the terminal. On exit, `edit`, `hexedit`, and GUI-based commands restore the main screen, scroll region, cursor, and active toolbars.
+
+<!-- Capture: toolbar pause/restoration around a fullscreen editor or GUI -->
+
+The command requires ANSI/VT100 color mode. `statusbar`, `stats`, and `pins` are user-facing; `test` is diagnostic.
 
 ## Disk Commands
 
@@ -5078,13 +5094,8 @@ m i2s -f 44100 -d 16 -g 4
 | `-d` | `--databits` | `16` | Data width; 16 bits is currently the only supported value. |
 | `-g` | `--gain` | 0-8, default 4 | Microphone gain in +6 dB steps. |
 
-### Mode commands
 
-- `sine [Hz] [-s <seconds>]` generates a sine wave. The output frequency defaults to 1 kHz and duration defaults to 2 seconds.
-- `wav -f <file>` reads a WAV header and plays the file through I2S output.
-- `loop` streams microphone input to output until a key is pressed.
-
-#### `sine`
+### `sine` Generate a sine wave
 
 ```text
 sine [Hz] [-s <seconds>]
@@ -5095,7 +5106,7 @@ sine [Hz] [-s <seconds>]
 | `<Hz>` | Tone frequency. Default 1 kHz. |
 | `-s <seconds>` | Playback duration. Default 2 seconds. |
 
-#### `wav`
+### `wav` Play a WAV file
 
 ```text
 wav -f <file>
@@ -5103,7 +5114,7 @@ wav -f <file>
 
 Reads and prints the RIFF/WAVE header, then sends an audio block to the I2S output. The command currently expects an 8.3 filename and is still under development.
 
-#### `loop`
+### `loop` Stream microphone input to output
 
 ```text
 loop [-f <Hz>] [-d 16] [-g <0-8>] [-p <semitones>] [-e <milliseconds>]
