@@ -1,0 +1,60 @@
+m hiz
+# cmdref-hints-demo
+lo	 -h # Complete a global command with Tab
+logic s	 -h # Complete a subcommand with Tab
+logic --fr	 1000000 -h # Complete a long flag with Tab
+logic -o	 8 -h # Complete a short flag with Tab
+# stop
+# cmdref-toolbar-demo
+toolbar list # Show registry and layout
+toolbar stats # Add the one-line statistics toolbar
+toolbar pins # Add the two-line pin toolbar
+toolbar test 3 # Stack a test toolbar
+toolbar list # Show all active rows
+<delay 1>
+toolbar remove # Remove the test toolbar
+toolbar pins # Remove the pin toolbar
+toolbar stats # Remove the statistics toolbar
+logic start # Show the focusable logic toolbar
+<tab wait=0.5> # Enter toolbar focus from the empty prompt
+<right wait=0.5> # Navigate within the focused toolbar
+<esc wait=prompt> # Return to the command prompt
+logic stop
+# stop
+# cmdref-statusbar-demo
+toolbar statusbar # Toggle the main statusbar
+<delay 1>
+toolbar statusbar # Restore the main statusbar
+<delay 1>
+c # Save and inspect the terminal statusbar setting
+x
+# stop
+# cmdref-edit-demo
+<command edit bpconfig.bp wait=1> # Open the existing configuration file
+<delay 2>
+<f10 wait=0.5> # Open the editor menu
+<esc wait=0.5>
+<ctrl-q wait=prompt> # Restore the command screen and toolbar
+# stop
+# cmdref-hexedit-demo
+<command hexedit bpconfig.bp wait=1> # Inspect the existing configuration file
+<delay 2>
+<f10 wait=0.5> # Open the editor menu
+<esc wait=0.5>
+<ctrl-q wait=prompt> # Exit read-only and restore the toolbar
+# stop
+# cmdref-i2c-wizard-demo
+m i2c -s 400 -c off # Select I2C without prompts
+<command i2c wait=1> # Open the I2C guided workflow
+<delay 2>
+<esc wait=prompt> # Cancel and return to the prompt
+# stop
+# cmdref-i2c-eeprom-gui-demo
+<command eeprom wait=1> # Open the I2C EEPROM GUI
+<delay 2>
+<tab wait=0.5> # Cycle configuration focus
+<f10 wait=0.5> # Open the menu bar
+<esc wait=0.5>
+<ctrl-q wait=prompt> # Exit without changing a device
+# stop
+m hiz

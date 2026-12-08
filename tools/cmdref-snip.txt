@@ -1,0 +1,301 @@
+m hiz
+# cmdref-format
+format -y
+# stop
+c
+x
+# cmdref-info
+i
+# stop
+# cmdref-binmode
+binmode -h
+# stop
+# cmdref-defaults
+d default
+o auto
+# stop
+# cmdref-saved-options
+m i2c -s 400 -c off
+i
+# stop
+mkdir cmdrefdir
+# cmdref-disk-ls
+ls
+ls -l
+ls -a
+ls -la
+ls cmdrefdir
+# stop
+rm cmdrefdir
+# cmdref-disk-mkdir
+mkdir cmdrefdemo
+ls -l
+# stop
+# cmdref-disk-cd
+cd cmdrefdemo
+ls
+# stop
+cd ..
+# cmdref-disk-rm
+rm cmdrefdemo
+ls
+# stop
+# cmdref-cat
+cat bpconfig.bp
+# stop
+# hex-cmd-dump
+hex bpconfig.bp -c
+# stop
+# hex-cmd-dump-partial
+hex bpconfig.bp -s 0 -b 32 -c
+# stop
+# hex-cmd-dump-quiet
+hex bpconfig.bp -s 0 -b 32 -q -c
+# stop
+# hex-cmd-help
+hex -h
+# stop
+# cmdref-label
+label get
+# stop
+# cmdref-config
+c
+x
+# stop
+# cmdref-mode-menu
+m
+x
+# stop
+# cmdref-mode-short
+m hiz
+# stop
+# cmdref-l
+l
+L
+# stop
+# cmdref-o
+o
+o hex
+# stop
+# cmdref-help-psu
+W -h
+# stop
+m 2wire -s 400
+# cmdref-psuon-menu
+W
+5
+50
+# stop
+# cmdref-psuon-short
+W 5 50
+# stop
+# cmdref-psuoff
+w
+# stop
+# cmdref-p
+P
+p
+# stop
+m hiz
+m dio
+# cmdref-pwmon
+G
+0
+12.4khz
+35%
+# stop
+# cmdref-pwmoff
+g 0
+# stop
+G
+0
+12.4khz
+35%
+G
+2
+12.4khz
+35%
+G
+4
+12.4khz
+35%
+# cmdref-pwmalloff
+g
+4
+# stop
+# cmdref-auxpin
+a 1
+A 1
+@ 1
+# stop
+F
+1
+F
+3
+F
+5
+# cmdref-freq-off
+f
+1
+# stop
+m 2wire -s 400
+# cmdref-bitwise-tick
+>^
+# stop
+# cmdref-bitwise-clock-high
+>/
+# stop
+# cmdref-bitwise-clock-low
+>\
+# stop
+# cmdref-bitwise-data-high
+>-
+# stop
+# cmdref-bitwise-data-low
+>_
+# stop
+# cmdref-bitwise-data-read
+>.
+# stop
+m hiz
+# cmdref-convert
+= 0b1100
+= 0x6
+= 6
+# stop
+# cmdref-reverse
+| 0b11110000
+# stop
+# cmdref-help-mode
+help mode
+# stop
+# cmdref-macro
+macro -h
+# stop
+# cmdref-script
+script -h
+# stop
+# cmdref-button
+button -h
+# stop
+# cmdref-pause
+pause -h
+# stop
+# cmdref-bug
+bug -h
+# stop
+# cmdref-otpdump
+otpdump -h
+# stop
+# cmdref-dummy
+dummy -h
+# stop
+# cmdref-image
+image -h
+# stop
+# cmdref-dump
+dump -h
+# stop
+# cmdref-ovrclk
+ovrclk -h
+# stop
+# cmdref-logic
+logic -h
+# stop
+# cmdref-cls
+cls -h
+# stop
+# cmdref-jep106
+jep106 -h
+jep106 0x00 0x2c
+jep106 0x0a 0xab
+# stop
+# cmdref-edit-help
+edit -h
+# stop
+# cmdref-hexedit-help
+hexedit -h
+# stop
+# cmdref-mpu6050-help
+m i2c -s 400 -c off
+mpu6050 -h
+# stop
+m hiz
+# cmdref-mode-uart-config
+m uart -b 115200 -d 8 -p none -s 1
+m uart -h
+# stop
+# cmdref-mode-uart-bridge
+bridge -h
+# stop
+# cmdref-mode-uart-gps
+gps -h
+# stop
+# cmdref-mode-uart-glitch
+glitch -h
+# stop
+m hiz
+# cmdref-mode-hduart-config
+m hduart -b 115200 -d 8 -p none -s 1 -l master
+m hduart -h
+# stop
+# cmdref-mode-hduart-bridge
+bridge -h
+# stop
+m hiz
+# cmdref-mode-i2c-config
+m i2c -s 400 -c off
+m i2c -h
+# stop
+# cmdref-mode-i2c-scan-help
+scan -h
+# stop
+# cmdref-mode-i2c-sniff-help
+sniff -h
+# stop
+# cmdref-mode-i2c-ms5611-help
+ms5611 -h
+# stop
+m hiz
+# cmdref-mode-spi-config
+m spi -s 100 -d 8 -o idle_low -a leading -c high
+m spi -h
+# stop
+# cmdref-mode-spi-flash-help
+flash -h
+# stop
+m hiz
+# cmdref-mode-2wire-config
+m 2wire -s 400
+m 2wire -h
+# stop
+# cmdref-mode-2wire-sle4442-help
+sle4442 -h
+# stop
+# cmdref-mode-2wire-sniff-help
+sniff -h
+# stop
+m hiz
+# cmdref-mode-3wire-config
+m 3wire -s 100 -c high
+m 3wire -h
+# stop
+m hiz
+# cmdref-mode-led-config
+m led -d ws2812
+m led -h
+# stop
+m hiz
+# cmdref-mode-infrared-config
+m infrared -p nec -r barrier
+m infrared -h
+# stop
+m hiz
+# cmdref-mode-i2s-help
+m i2s -h
+m i2s -f 44100 -d 16 -g 4
+sine -h
+wav -h
+loop -h
+# stop
+m hiz

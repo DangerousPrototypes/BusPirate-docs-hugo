@@ -1,231 +1,174 @@
-# This is a python script that generates asciinema screencast documentation for the Bus Pirate terminal interface.
-# Loads a list of commands to run in the Bus Pirate terminal over a serial connection.
-# Input commands are one per lines, and are read from a file.
-#    # tut-self-test.json
-#    m # m - change to HiZ mode
-#    1
-#    ~ # ~ - start self-test
-#    # stop
-# Example script. # <filename> begins a new asciinema file, and # stop closes it.
-# Other lines are commands to be sent to the Bus Pirate terminal, text after # is inserted as a marker in the asciinema file.
-#
-# The script uses the pyserial library to communicate with the Bus Pirate over a serial port.
-# It sends the commands to the Bus Pirate and captures the output.
-# The next command is sent after the previous command has completed when the >\r\n prompt is received.
-#
-# Captures the VT100 output to asciinema formatted text files:
-# [ <timestamp>, "o", data]
-# data is a string containing the data that was printed. 
-# It must be valid, UTF-8 encoded JSON string as described in JSON RFC section 2.5, 
-# with any non-printable Unicode codepoints encoded as \uXXXX
+# Copyright (c) 2026 Bus Pirate (http://buspirate.com)
+# SPDX-License-Identifier: MIT
+
+"""Generate asciinema captures from Bus Pirate terminal commands."""
+
 import argparse
-from serial import Serial
+from collections import deque
 import json
+import random
 import time
-import re
-import random  # For simulating human typing
-from collections import deque  # For managing the send queue
+
+from serial import Serial
+
+from capture_script import parse_script_line, toolbar_setup_commands
+
 
 def parse_arguments():
-    parser = argparse.ArgumentParser(description="Generate asciinema screencast documentation for the Bus Pirate terminal interface.")
-    parser.add_argument("-p", "--port", default="/dev/ttyUSB0", help="The serial port to use (default: /dev/ttyUSB0)")
-    parser.add_argument("-b", "--baudrate", type=int, default=115200, help="The baud rate to use (default: 115200)")
-    parser.add_argument("-i", "--input", default="commands.txt", help="The input file containing the commands to run (default: commands.txt)")
-    parser.add_argument("-o", "--output", default="../static/screencast/", help="Where to save the asciinema json files (default: ../static/screencast/)")
-    parser.add_argument("-d", "--debug", action="store_true", help="Enable debug mode (default: False)")
+    parser = argparse.ArgumentParser(description="Generate Bus Pirate terminal asciinema captures.")
+    parser.add_argument("-p", "--port", default="/dev/ttyUSB0")
+    parser.add_argument("-b", "--baudrate", type=int, default=115200)
+    parser.add_argument("-i", "--input", default="commands.txt")
+    parser.add_argument("-o", "--output", default="../static/screencast/")
+    parser.add_argument("-d", "--debug", action="store_true")
+    parser.add_argument(
+        "--toolbar",
+        choices=("on", "off"),
+        default="on",
+        help="Save this toolbar state to bpconfig.bp before capture (default: on)",
+    )
     return parser.parse_args()
 
-def read_commands(input_file):
-    with open(input_file, "r") as file:
-        return [line.strip() for line in file] # if line.strip()
+
+def read_commands(input_file, toolbar):
+    commands = [(0, line) for line in toolbar_setup_commands(toolbar)]
+    with open(input_file, "r", encoding="utf-8") as file:
+        commands.extend((line_number, line.strip()) for line_number, line in enumerate(file, 1))
+    return deque(commands)
+
+
+def write_cast_entry(file_handle, start_time, kind, value):
+    timestamp = 0 if start_time is None else round(time.time() - start_time, 6)
+    json.dump([f"{timestamp:.6f}", kind, value], file_handle)
+    file_handle.write("\n")
+
+
+def close_cast(file_handle, start_time):
+    timestamp = 2 if start_time is None else round(time.time() - start_time, 6) + 2
+    file_handle.write(f'[{timestamp}, "o", ""]\n')
+    file_handle.close()
+
 
 def main():
     args = parse_arguments()
-    commands = read_commands(args.input)
+    commands = read_commands(args.input, args.toolbar)
+
+    state_idle = 0
+    state_type = 1
+    state_execute = 2
+    state_wait_prompt = 3
+    state_delay = 4
+    state = state_idle
+
+    type_queue = deque()
+    next_type_time = 0.0
+    next_state_time = 0.0
+    pending_action = None
+
     asciinema_file = None
     start_time = None
-    timestamp = 0
-    
-    # States
-    STATE_IDLE = 0
-    STATE_SEND_COMMAND = 1
-    STATE_EXECUTE_COMMAND = 2
-    STATE_WAIT_FOR_PROMPT = 3
-    STATE_ADDITIONAL_DELAY = 4
-    STATE_END = 5
+    vt100_query = "\x1b7\x1b[999;999H\x1b[6n\x1b8"
+    vt100_data_last = ""
 
-    state = STATE_IDLE  # Initial state
-    send_queue = deque()
-    delay_time = 0
-
-    vt100_query = "\0337\033[999;999H\033[6n\0338"
-    vt100_reply = "[24;80R"   
-    vt100_data_last = "" 
-
-    with Serial(args.port, args.baudrate, timeout=1) as serial_conn:
+    with Serial(args.port, args.baudrate, timeout=1) as serial:
         if args.debug:
             print(f"Connected to {args.port} at {args.baudrate} baud.")
 
-        output = ""            
-        html_output = ""
-        current_command = None  # Track the current command being processed
-
-        while state != STATE_END:
-            
-            # Read data from the serial connection
-            data = serial_conn.read(serial_conn.in_waiting).decode("utf-8", errors="ignore")
+        while commands or state != state_idle or asciinema_file is not None:
+            data = serial.read(serial.in_waiting).decode("utf-8", errors="ignore")
             if data:
                 if args.debug:
                     print(data, end="")
-                
-                # create a timestamp for the data
-                if start_time is None:
-                    start_time = time.time()
-                    timestamp = 0
-                else:
-                    timestamp = round(time.time() - start_time, 6)
-
-                # write the data to the asciinema file
                 if asciinema_file:
-                    asciinema_entry = [f"{timestamp:.6f}", "o", data]
-                    json.dump(asciinema_entry, asciinema_file)
-                    asciinema_file.write("\n")
+                    write_cast_entry(asciinema_file, start_time, "o", data)
 
-                # Handle VT100 query
-                vt100_search = vt100_data_last + data # combine the last data with the current data to find the VT100 query
+                vt100_search = vt100_data_last + data
                 if vt100_query in vt100_search:
-                    serial_conn.write(vt100_reply.encode("utf-8"))
-                    vt100_data_last = "" # reset the last data
-                    if args.debug:
-                        print(f"VT100 query detected")
-                        print(f"Sent VT100 reply")
-                else: # save the previous data to find VT100 query split over multiple reads
-                    vt100_data_last = data # save the current data to find the VT100 query
-                
-            current_time = time.time()
-            # State machine
-            if(state == STATE_IDLE):
-                if commands:
-                    # get next line, split on # to get the command and comment
-                    line = commands.pop(0)
-                    if "#" in line:
-                        current_command = line.split("#")[0].strip()
-                        current_comment = line.split("#")[1].strip()
-
-                        # handle control actions if command is empty
-                        if current_command == "": #this is a control action
-                            if current_comment == "stop":
-                                
-                                if asciinema_file is None:
-                                    print("No asciinema file to close.")
-                                    quit(1)
-
-                                # close the asciinema file
-                                try:
-                                    asciinema_file.write('[' + str(round(time.time() - start_time, 6)+2) + ', "o", ""]\n')
-                                    asciinema_file.close()
-                                    asciinema_file = None
-                                    if args.debug:
-                                        print(f"Closed file.")
-                                except Exception as e:
-                                    print(f"Error closing file: {e}")
-                                    quit(1)
-                                    
-                            else:
-                                # create a new save file
-                                if asciinema_file is not None:
-                                    print("Asciinema file already open. Closing it first.")
-                                    try:
-                                        asciinema_file.write('[' + str(round(time.time() - start_time, 6)+2) + ', "o", ""]\n')
-                                        asciinema_file.close()
-                                        asciinema_file = None
-                                    except Exception as e:
-                                        print(f"Error closing file: {e}")
-                                        quit(1)
-                                try:
-                                    asciinema_file = open(args.output + current_comment.strip()+'.json', "w")
-                                    start_time = None
-                                    timestamp = 0
-                                    asciinema_file.write('{"version": 2, "width": 80, "height": 24, "timestamp": ' + str(time.time()) + ', "env": {"SHELL": "/bin/bash", "TERM": "xterm-256color"}}\n')
-                                    char = "\x02"
-                                    serial_conn.write(char.encode("utf-8"))
-                                    state = STATE_ADDITIONAL_DELAY
-                                    delay_time = current_time + 1.0
-                                    if args.debug:
-                                        print(f"Saving output to {current_comment}.")
-                                except Exception as e:
-                                    print(f"Error opening {current_comment}: {e}")
-                                    quit(1)
-                            continue
-
-                        # insert the comment in ansiinema file as marker
-                        # create a timestamp for the data
-                        if start_time is None:
-                            start_time = time.time()
-                            timestamp = 0
-                        else:
-                            timestamp = round(time.time() - start_time, 6)
-
-                        # write the data to the asciinema file
-                        asciinema_entry = [f"{timestamp:.6f}", "m", current_comment]
-                        json.dump(asciinema_entry, asciinema_file)
-                        asciinema_file.write("\n")                            
-                    else:
-                        current_command = line
-
-                    if current_command != "":
-                        send_queue.extend(current_command.strip())
-                        state = STATE_SEND_COMMAND
-                        delay_time = 0
-                    else:
-                        state = STATE_EXECUTE_COMMAND
-                        delay_time = current_time + 1.0
-
-                    if args.debug:
-                        print(f"Queueing command: '{current_command}'")
+                    serial.write(b"[24;80R")
+                    vt100_data_last = ""
                 else:
-                    state = STATE_END
+                    vt100_data_last = data
 
-            elif(state == STATE_SEND_COMMAND):
-                if send_queue and current_time >= delay_time:
-                    char = send_queue.popleft()
-                    serial_conn.write(char.encode("utf-8"))
-                    delay_time = current_time + random.uniform(0.1, 0.4)
+            now = time.time()
+            if state == state_type:
+                if type_queue and now >= next_type_time:
+                    serial.write(bytes((type_queue.popleft(),)))
+                    next_type_time = now + random.uniform(0.1, 0.4)
+                if not type_queue:
+                    state = state_execute
+                    next_state_time = now + 1.0
+                continue
 
-                    if not send_queue:
-                        state = STATE_EXECUTE_COMMAND
-                        delay_time = current_time + 1.0
+            if state == state_execute:
+                if now >= next_state_time:
+                    serial.write(b"\r\n")
+                    if pending_action.wait == "prompt":
+                        state = state_wait_prompt
+                    else:
+                        state = state_delay
+                        next_state_time = now + pending_action.wait
+                continue
 
-            elif(state == STATE_EXECUTE_COMMAND):
-                # Check if the newline is scheduled and the time has passed
-                if current_time >= delay_time:
-                    serial_conn.write("\r\n".encode("utf-8"))
-                    #if args.debug:
-                        #print("Sent: \\r\\n")
-                    delay_time = 0
-                    state = STATE_WAIT_FOR_PROMPT
-
-            elif(state == STATE_WAIT_FOR_PROMPT):
-                # Handle prompt detection
+            if state == state_wait_prompt:
                 if "\x03" in data:
-                    if args.debug:
-                        print(f"Prompt detected")
-                    state = STATE_ADDITIONAL_DELAY
-                    delay_time = current_time + 1.0
-                    if args.debug:
-                        print(f"Scheduled additional delay of 1 second after prompt detection.")
-            
-            elif(state == STATE_ADDITIONAL_DELAY):
-                # Check if the additional delay is active and skip queuing the next command until it ends
-                if current_time >= delay_time:
-                    delay_time = 0
-                    state = STATE_IDLE
-                    if args.debug:
-                        print(f"Additional delay completed.")
+                    state = state_delay
+                    next_state_time = now + 1.0
+                continue
 
-            elif(state == STATE_END):
-                if args.debug:
-                    print(f"End of commands reached.")
+            if state == state_delay:
+                if now >= next_state_time:
+                    state = state_idle
+                continue
+
+            if not commands:
+                if asciinema_file is not None:
+                    raise RuntimeError("cast is not closed with '# stop'")
+                break
+
+            line_number, line = commands.popleft()
+            try:
+                action = parse_script_line(line, line_number)
+            except ValueError as error:
+                raise SystemExit(f"Invalid capture script: {error}") from error
+
+            if isinstance(action, str):
+                if action == "stop":
+                    if asciinema_file is None:
+                        raise SystemExit("No cast file is open.")
+                    close_cast(asciinema_file, start_time)
+                    asciinema_file = None
+                    start_time = None
+                    continue
+
+                if asciinema_file is not None:
+                    close_cast(asciinema_file, start_time)
+                asciinema_file = open(args.output + action + ".json", "w", encoding="utf-8")
+                start_time = time.time()
+                asciinema_file.write(
+                    '{"version": 2, "width": 80, "height": 24, "timestamp": '
+                    + str(time.time())
+                    + ', "env": {"SHELL": "/bin/bash", "TERM": "xterm-256color"}}\n'
+                )
+                serial.write(b"\x02")
+                state = state_delay
+                next_state_time = now + 1.0
+                continue
+
+            if action.comment and asciinema_file:
+                write_cast_entry(asciinema_file, start_time, "m", action.comment)
+
+            pending_action = action
+            if action.append_enter:
+                type_queue.extend(action.payload)
+                state = state_type
+                next_type_time = 0.0
+            else:
+                serial.write(action.payload)
+                if action.wait == "prompt":
+                    state = state_wait_prompt
+                else:
+                    state = state_delay
+                    next_state_time = now + action.wait
 
 
 if __name__ == "__main__":

@@ -67,6 +67,8 @@ Hints and completion are available for commands migrated to the `bp_command_def`
 
 Press **Tab** to replace the word under the cursor with a completion.
 
+{{< asciicast src="/screencast/cmdref-hints-demo.json" poster="npt:0:8" idleTimeLimit=2 >}}
+
 | Key | Action |
 |-----|--------|
 | **Tab** | Show the first completion. Press again to cycle; after the final completion the original text returns with a beep. |
@@ -651,7 +653,7 @@ Here are some fun facts about vendor ID numbers:
 
 VT100 toolbars occupy fixed rows at the bottom of the terminal. The four-row main statusbar stays bottommost; optional toolbars stack above it. Up to four toolbars can be active at once.
 
-<!-- Capture: toolbar stacking and scroll-region resizing -->
+{{< asciicast src="/screencast/cmdref-toolbar-demo.json" poster="npt:0:8" idleTimeLimit=2 >}}
 
 ```text
 toolbar [list|statusbar|stats|pins|test <height>|remove]
@@ -676,11 +678,9 @@ The terminal scroll region shrinks as toolbars are added, so command output scro
 
 At an empty prompt, press `Tab` to focus a focusable toolbar. `Tab` cycles focusable toolbars, `Esc` or `Ctrl-C` returns to the prompt, and other keys are sent to the focused toolbar. Currently, the logic-analyzer toolbar is focusable.
 
-<!-- Capture: logic toolbar focus and navigation -->
-
 Fullscreen applications pause toolbar updates while they own the terminal. On exit, `edit`, `hexedit`, and GUI-based commands restore the main screen, scroll region, cursor, and active toolbars.
 
-<!-- Capture: toolbar pause/restoration around a fullscreen editor or GUI -->
+{{< asciicast src="/screencast/cmdref-statusbar-demo.json" poster="npt:0:8" idleTimeLimit=2 >}}
 
 The command requires ANSI/VT100 color mode. `statusbar`, `stats`, and `pins` are user-facing; `test` is diagnostic.
 
@@ -817,6 +817,8 @@ Many HEX editor tools allow you to paste HEX values directly. The ```-q``` optio
 
 ### ```edit``` Edit a text file
 
+{{< termfile source="static/snippets/cmdref-edit-help.html" >}}
+
 ```text
 edit <file>
 ```
@@ -839,7 +841,11 @@ edit notes.txt
 edit newfile.txt
 ```
 
+{{< asciicast src="/screencast/cmdref-edit-demo.json" poster="npt:0:8" idleTimeLimit=2 >}}
+
 ### ```hexedit``` Edit a binary file
+
+{{< termfile source="static/snippets/cmdref-hexedit-help.html" >}}
 
 ```text
 hexedit <file>
@@ -861,6 +867,8 @@ Examples:
 hexedit firmware.bin
 hexedit newfile.bin
 ```
+
+{{< asciicast src="/screencast/cmdref-hexedit-demo.json" poster="npt:0:8" idleTimeLimit=2 >}}
 
 ## Software support
 
@@ -1222,6 +1230,8 @@ The gallows are made of soldering iron and copper wire. Incomplete words glow in
 There are multiple ways to script actions on the Bus Pirate.
 
 ### ```macro``` Load a set of macros
+
+{{< termfile source="static/snippets/cmdref-macro.html" >}}
 
 Macros are single line commands stored in a text file. The macro file can be changed as needed, so you can have different sets of macros for different tasks.
 
@@ -2610,6 +2620,8 @@ The ```i2c``` command implements this common pattern to dump I2C device contents
 
 Running ```i2c``` without an action opens an interactive wizard for the device address, register width, register address, byte count, and output file.
 
+{{< asciicast src="/screencast/cmdref-i2c-wizard-demo.json" poster="npt:0:8" idleTimeLimit=2 >}}
+
 {{% alert context="info" %}}
 The address register width generally depends on the device size. Small devices (256 bytes or less) often use a 1-byte address register. Larger devices (EEPROMs, sensors, etc) often use a 2-byte address register. Some devices use 3 or 4 byte address registers. Check the device datasheet for details.
 {{% /alert %}}
@@ -2646,6 +2658,8 @@ You do need to specify the device type, there is no non-destructive autodetect m
 {{% /alert %}}
 
 Running ```eeprom``` with no action opens the fullscreen I2C EEPROM GUI. The GUI provides action/device/file configuration, an address field, a verification option, execution progress, and an embedded hex editor. Use CLI action syntax when scripting or capturing non-interactive output.
+
+{{< asciicast src="/screencast/cmdref-i2c-eeprom-gui-demo.json" poster="npt:0:8" idleTimeLimit=2 >}}
 
 #### I2C EEPROM list supported devices
 
@@ -3274,6 +3288,8 @@ Command to read temperature and pressure from a MS5611 sensor.
 Command to read light intensity from a [TSL2561 sensor]({{< relref "/docs/devices/tsl2561/">}}).
 
 ### ```mpu6050``` Read motion, temperature, and angle
+
+{{< termfile source="static/snippets/cmdref-mpu6050-help.html" >}}
 
 ```text
 mpu6050
@@ -5057,6 +5073,8 @@ IO3 (**RESV**) is used by the sniffer itself, leave it unconnected.
 - [PS/2 & USB Keyboard Sniffer]({{% relref "/docs/devices/ps2-usb-keyboard/" %}})
 
 ## I2S (in development)
+
+{{< termfile source="static/snippets/cmdref-mode-i2s-help.html" >}}
 
 -   **Bus:** I2S digital audio
 -   **Connections:** three output pins (`DATO`, `CLKO`, `WSO`) and three input pins (`DATI`, `CLKI`, `WSI`)
