@@ -191,6 +191,14 @@ Configure language, LED effects, terminal output and other options. On exit sett
 - ```c``` - show the configuration menu.
 - ```x``` - exit the configuration menu and save the current settings to flash storage.
 
+The configuration menu currently controls:
+
+- Language.
+- ANSI color mode.
+- ANSI toolbar/statusbar enable or disable.
+- LCD screensaver timeout.
+- LED effect, color, and brightness.
+
 ### ```m``` Set bus mode
 {{< termfile  source="static/snippets/cmdref-mode-menu.html" >}} 
 
@@ -202,8 +210,8 @@ The Bus Pirate starts in HiZ mode, a safe mode with all outputs disabled. The ``
 An optional mode parameter can be specified to skip the mode menu. For example, ```m i2c``` selects I2C mode. 
 - ```m <mode>``` - change bus mode, show setting menu options.
 - ```m <mode> <primary-flag> <value>``` - configure the mode directly and skip its setup questions.
-- ```m <mode> -short-flag=value``` - use the short form; omitted secondary options use their documented defaults.
-- ```m <mode> --long-flag=value``` - use the long form; omitted secondary options use their documented defaults.
+- `m <mode> -s value` - use a short flag and its value as separate tokens. 
+- ```m <mode> --long-flag value``` - use the long form; omitted secondary options use their documented defaults.
 - ```m <mode> -h``` - show the mode's setup flags, values, and defaults.
 
 ### ```l/L``` Set MSB/LSB first
@@ -228,13 +236,13 @@ The Bus Pirate can display values as [hexadecimal](http://en.wikipedia.org/wiki/
 Change the setting in the data display format menu with the ```o``` command. The default display format is Auto.
 
 - ```o``` - show the data display format menu.
+- ```o [auto|hex|dec|bin|ascii]``` - select a format directly.
 
 {{% alert context="info" %}}
 The current display format is shown on the extended information screen using the ```i``` command while in a mode other than HiZ.
 {{% /alert %}}
 
 ### ```d``` Display mode
-{{< termfile  source="static/snippets/.html" >}} 
 {{< term "Bus Pirate [/dev/ttyS0]" >}}
 <span style="color:#96cb59">HiZ></span> d
 <span style="color:#bfa530">Display selection
@@ -246,8 +254,12 @@ The current display format is shown on the extended information screen using the
 {{< /term >}}
 
 ```d``` selects the LCD display mode.
-1. Default: Pin labels and voltage
-2. Scope: Oscilloscope mode
+
+- ```d``` - show the display selection menu.
+- ```d default``` - pin labels and voltage display.
+- ```d scope``` - oscilloscope display.
+- ```d disabled``` - disable the LCD display mode.
+- ```d 1``` / ```d 2``` / ```d 3``` - select by menu number.
 
 ### ```~``` Self-test 
 {{< term "Bus Pirate [/dev/ttyS0]" >}}
@@ -356,7 +368,7 @@ Useful when connecting to an already running Bus Pirate with a new terminal wind
 {{< termfile  source="static/snippets/cmdref-psuon-menu.html" >}} 
 
 A 'Programmable Power Supply Unit' (PPSU) has several handy features:
-- 1-5volts adjustable output
+- 0.8-5volts adjustable output
 - 0-500mA current sense 
 - 0-500mA current limit with digital fuse
 - Adjustable undervoltage limit to detect shorts and brownouts
@@ -368,9 +380,9 @@ Command line options: ``` W <voltage> <current limit> -u <undervoltage limit> ``
 
 | Option | Description |
 |--------|-------------|
-| Voltage | Output voltage in volts (1.0 to 5.0V) |
+| Voltage | Output voltage in volts (0.8 to 5.0V) |
 | Current limit | Current limit in mA (0 to 500mA). 0 for no current limit. Default is 300mA. |
-| Undervoltage limit | Undervoltage limit in percent (0 to 100). Default is 10. ```-u 100``` to disable undervoltage protection. |
+| Undervoltage limit | Undervoltage limit in percent (1 to 100). Default is 10. ```-u 100``` disables undervoltage protection. |
 
 Examples:
 - ```W``` - Enable the power supply unit. Show interactive menu to set voltage and current limit.
@@ -426,6 +438,19 @@ The onboard pull-up resistors **are powered through the VREF/VOUT pin of the IO 
 {{% alert context="info" %}}
 A warning is displayed if there's no voltage on the VREF/VOUT pin. Check the status bar or voltage report ```v``` to verify that a voltage is present on VOUT/VREF.
 {{% /alert %}}
+
+### ```p/P``` Pull-x resistor (7+)
+
+
+```p``` and ```P``` control the programmable pull resistors. Pull-up resistors are required for open collector/open drain bus types such as 1-Wire and I2C.
+
+- ```P``` - Enable the default 10K pull-ups.
+- ```P 2.2K``` - Select a 2.2K pull resistance.
+- ```P 1M -d``` - Select 1M pull-downs.
+- ```P 10K -p 0123``` - Apply 10K pull-ups only to IO0-IO3.
+- ```p``` - Disable all programmable pull resistors.
+
+On PullX hardware, available values are `1.3K`, `1.5K`, `1.8K`, `2.2K`, `3.2K`, `4.7K`, `10K`, and `1M`. `-d` selects pull-down instead of pull-up; `-p` selects the IO pins with a digit string. Older hardware keeps the simpler `P` enable / `p` disable behavior.
 
 ### ```g/G``` Frequency generator
 
@@ -570,6 +595,29 @@ The Bus Pirate can be [used as a logic analyzer in multiple ways]({{< relref "/d
 
 {{< termfile  source="static/snippets/cmdref-logic.html" >}}
 
+```text
+logic start
+logic stop
+logic hide
+logic show
+logic nav
+logic [-i] [-o <oversample>] [-f <Hz>] [-0 <char>] [-1 <char>] [-d <level>] [-b <pin>]
+```
+
+| Action/flag | Description |
+|-------------|-------------|
+| `start` | Start the logic analyzer. |
+| `stop` | Stop capture. |
+| `hide` / `show` | Hide or restore the terminal logic toolbar. |
+| `nav` | Enter keyboard navigation for the captured data. |
+| `-i`, `--info` | Show the current logic-analyzer settings. |
+| `-o <rate>`, `--oversample <rate>` | Set oversampling rate. |
+| `-f <Hz>`, `--frequency <Hz>` | Set the base sample frequency. |
+| `-0 <char>`, `--lowchar <char>` | Set the displayed low-bit character. |
+| `-1 <char>`, `--highchar <char>` | Set the displayed high-bit character. |
+| `-d <level>`, `--debug <level>` | Set debug level 0–2. |
+| `-b <pin>`, `--base <pin>` | Select the base pin: BP5 uses `0` (buffer direction) or `8` (buffered IO); BP6/7 also provides `20` for follow-along logic. |
+
 ### ```jep106``` Lookup JEP106 vendor ID
 
 {{< termfile  source="static/snippets/cmdref-jep106.html" >}}
@@ -619,6 +667,9 @@ These common commands are supported in the firmware as of this update, but alway
 List the contents of a directory in flash storage. 
 - ```ls``` - list the contents of the current directory. 
 - ```ls <directory>``` - ls followed by a directory name lists the contents of that directory.
+- ```ls -l``` - show a long listing with file sizes and dates.
+- ```ls -a``` - include hidden and system files.
+- ```ls -la <directory>``` - combine both options.
 
 ### ```mkdir``` Make directory
 
@@ -654,6 +705,7 @@ Set and get the disk label.
 
 Erase the internal flash storage and format it with a FAT16 file system. **ALL DATA WILL BE LOST!**
 - ```format``` - format the entire flash storage, confirm twice. This will erase all files and directories on the disk.
+- ```format -y``` - confirm the destructive operation from the command line.
 
 ### ```dump``` Dump read data to file
 {{< termfile  source="static/snippets/cmdref-dump.html" >}}
@@ -674,7 +726,7 @@ First, manually send the commands to put the target device in read mode. Then us
 - ```image <file>``` - shows the header info from ANY recognized BMP format (v1/2/3)
 - ```image <file> -d``` - draw the file content on the LCD. Checks if the file is the correct height/width and a supported pixel format (16bits/565, or 24bit/888)
 
-Load a bitmap image file and display it on the LCD. The Bus Pirate supports BMP format images. The image must be 128x64 pixels in size, and the pixel format must be 16bits/565 or 24bit/888. 
+Load a bitmap image file and display it on the LCD. The firmware accepts uncompressed BMP V1, V2, and V3 information headers (40, 52, and 56 bytes). For drawing, the image dimensions must match the active board LCD, currently 240×320 on supported color-LCD boards, and the pixel format must be 16-bit 565 or 24-bit 888.
 
 ### ```cat``` Print file contents
 {{< termfile  source="static/snippets/cmdref-cat.html" >}} 
@@ -716,6 +768,7 @@ Many HEX editor tools allow you to paste HEX values directly. The ```-q``` optio
 |```-s <start address>```| Start address to read from. Default is 0x00.|
 |```-b <bytes>```| Number of bytes to read. Default is all.|
 |```-q```| Quiet mode, no address or ASCII columns. Useful for copying HEX values to a HEX editor.|
+|```-c```| Disable the interactive pager and print all output.|
 
 ## Software support
 
@@ -728,7 +781,7 @@ The Bus Pirate has two USB serial ports.
 - [SUMP logic analyzer protocol]({{% relref "/docs/binmode-reference/protocol-sump/"%}}) for [sigrok/PulseView]({{% relref "/docs/logic-analyzer/pulseview-sump/" %}})
 - [BPIO2 flatbuffer interface]({{% relref "/docs/binmode-reference/protocol-bpio2/" %}}) for scripts, libraries and [AsProgrammer dregmod]({{% relref "/docs/software/asprogrammer-dregmod/" %}})
 - Arduino CH32V003 SWIO
-- [Follow Along Logic Analyzer protocol]({{% relref "http://localhost:1313/docs/binmode-reference/protocol-faladata/" %}}) for [sigrok/PulseView]({{% relref "/docs/logic-analyzer/pulseview-fala/" %}})
+- [Follow Along Logic Analyzer protocol]({{% relref "/docs/binmode-reference/protocol-faladata/" %}}) for [sigrok/PulseView]({{% relref "/docs/logic-analyzer/pulseview-fala/" %}})
 - [Legacy Binary Mode]({{% relref "/docs/binmode-reference/protocol-spi-legacy/" %}}) for [Flashrom]({{% relref "/docs/software/flashrom/" %}}) and [AVRdude]({{% relref "/docs/software/avrdude/"%}})
 - [aIR]({{% relref "/docs/binmode-reference/protocol-air/" %}}) for [AnalysIR]({{% relref "/docs/software/analysir/" %}}).
 - [Bus Pirate v3 unbrick]({{% relref "/docs/software/bus-pirate-v3-unbrick/" %}}) to write the bootloader of a Bus Pirate v3
@@ -738,6 +791,9 @@ The Bus Pirate has two USB serial ports.
 {{< termfile  source="static/snippets/cmdref-binmode.html" >}} 
 
 Use the ```binmode``` command see the currently supported binary modes and to select the active binmode.
+
+- ```binmode``` - show the supported binary modes and prompt for a selection.
+- ```binmode <number>``` - select a binary mode directly, for example ```binmode 2```.
 
 ### **PulseView** logic analyzer
 
@@ -1175,7 +1231,7 @@ This script does not work. Scripts cannot answer menu prompts.
 |---|---|
 |```-p```| Pause at each line, press ```enter``` to continue|
 |```-d```| Do not display comments|
-|```-x```| Exit the script on error|
+|```-a```| Abort the script on command error|
 |```-h```| Show help|
 
 ### ```button``` Assign scripts to the button
@@ -1187,6 +1243,15 @@ Scripts can be assigned to the Bus Pirate button. Scripts are the same format us
 
 Use the ```button``` command to change the script assigned to button presses, configure comment display, and set error handling. 
 
+```text
+button short -f <file> [-d] [-e]
+button long  -f <file> [-d] [-e]
+```
+
+- `short` configures the short-press script.
+- `long` configures the long-press script.
+- `-f` is required when assigning a script.
+
 {{% alert context="warning" %}}
 Button settings **do not** persist after a reboot.
 {{% /alert %}}
@@ -1195,7 +1260,7 @@ Button settings **do not** persist after a reboot.
 |---|---|
 |```-f <file>```| Set the script file to run on button press|
 |```-d```| Do not display comments|
-|```-x```| Exit the script on error|
+|```-e```| Exit on script error|
 |```-h```| Show help|
 
 ### ```pause``` Pause and wait for user input
@@ -1209,7 +1274,7 @@ Pause and wait for user input. Useful for pausing during a script or macro.
 |---|---|
 |```-k```|Pause for any key press (default)|
 |```-b```|Pause for button press|
-|```-x```|Allow escape from scripts whit the 'x' key|
+|```-x```|Set an error and exit when `x` is pressed during script execution|
 
 ## Developer commands
 
@@ -1226,6 +1291,7 @@ A set of command useful or used during development. These commands are not inten
 {{< termfile  source="static/snippets/cmdref-bug.html" >}}
 
 - ```bug <errata>``` - replicate a silicon bug in the Raspberry Pi Chip. 
+- ```bug <errata> -a``` - test all applicable pins instead of prompting for one.
 
 This command is used for testing and debugging purposes.
 
@@ -2011,6 +2077,7 @@ Always check the latest options and flags with ```eeprom -h``` to see the most u
 |```-b <bytes>```|Specify the number of bytes to read for dump operations|
 |```-q```|Dump quiet mode, no address or ASCII columns. Useful for copying HEX values to a HEX editor.|
 |```-c```|Dump: disable paging, display all data in one go.|
+|```-y```|Skip the destructive-action confirmation prompt.|
 |```-h```|Show help for the ```eeprom``` command|
 
 Flags pass file names and other settings.
@@ -2447,6 +2514,8 @@ Many I2C devices follow the same pattern to read the contents of the chip regist
 
 The ```i2c``` command implements this common pattern to dump I2C device contents to the terminal or read them to a file.
 
+Running ```i2c``` without an action opens an interactive wizard for the device address, register width, register address, byte count, and output file.
+
 {{% alert context="info" %}}
 The address register width generally depends on the device size. Small devices (256 bytes or less) often use a 1-byte address register. Larger devices (EEPROMs, sensors, etc) often use a 2-byte address register. Some devices use 3 or 4 byte address registers. Check the device datasheet for details.
 {{% /alert %}}
@@ -2481,6 +2550,8 @@ Flags pass file names and other settings.
 {{% alert context="info" %}}
 You do need to specify the device type, there is no non-destructive autodetect method for I2C EEPROMs.
 {{% /alert %}}
+
+Running ```eeprom``` with no action opens the fullscreen I2C EEPROM GUI. The GUI provides action/device/file configuration, an address field, a verification option, execution progress, and an embedded hex editor. Use CLI action syntax when scripting or capturing non-interactive output.
 
 #### I2C EEPROM list supported devices
 
@@ -2686,6 +2757,7 @@ Options tell the ```eeprom``` command what to do.
 |```-b <bytes>```|Specify the number of bytes to read for dump operations|
 |```-q```|Dump quiet mode, no address or ASCII columns. Useful for copying HEX values to a HEX editor.|
 |```-c```|Dump: disable paging, display all data in one go.|
+|```-y```|Skip destructive-action confirmation.|
 |```-h```|Show help for the ```eeprom``` command|
 
 Flags pass file names and other settings.
@@ -3433,6 +3505,7 @@ Options tell the flash command what to do.
 |```-q```|Dump quiet mode, no address or ASCII columns. Useful for copying HEX values to a HEX editor.|
 |```-c```|Dump: disable paging, display all data in one go.|
 |```-o```|Read without chip detection. Uses common 0x03 read command. Use -b flag to specify the number of bytes to read.|
+|```-y```|Skip destructive-action confirmation.|
 
 Flags pass file names and other settings.
 
@@ -3713,6 +3786,7 @@ Always check the latest options and flags with ```eeprom -h``` to see the most u
 |```-b <bytes>```|Specify the number of bytes to read for dump operations|
 |```-q```|Dump quiet mode, no address or ASCII columns. Useful for copying HEX values to a HEX editor.|
 |```-c```|Dump: disable paging, display all data in one go.|
+|```-y```|Skip destructive-action confirmation.|
 |```-h```|Show help for the ```eeprom``` command|
 
 Flags pass file names and other settings.
@@ -4885,7 +4959,7 @@ IO3 (**RESV**) is used by the sniffer itself, leave it unconnected.
 -   **Data width:** 16 bits
 -   **Maximum voltage:** 5 volts
 
-I2S mode provides clocked digital-audio output and an input path that can be routed to the output. The `sine` command generates test audio, and `wav` plays a WAV file.
+I2S mode is an experimental/conditional mode and requires a firmware build with `BP_USE_I2S` enabled. It provides clocked digital-audio output and an input path that can be routed to the output. The `sine` command generates test audio, and `wav` plays a WAV file.
 
 ### Connections
 
