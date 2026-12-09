@@ -132,13 +132,21 @@ class AnsiToHtml:
 
     @staticmethod
     def collapse_prompt_redraws(text):
-        # linenoise redraws the active line with CR + erase-line. Discard the
-        # overwritten line but leave ordinary CRLF output unchanged.
-        previous = None
-        while previous != text:
-            previous = text
-            text = re.sub(r"[^\n]*\r(\x1b\[[012]?K)", r"\1", text)
-        return text
+        # linenoise redraws before each newline with CR + erase-line. Each CR
+        # starts another version of the same physical terminal line; retain the
+        # last version that contains visible text. Ordinary CRLF remains LF.
+        physical_lines = text.split("\n")
+        collapsed = []
+        for physical in physical_lines:
+            pieces = physical.split("\r")
+            visible = []
+            for piece in pieces:
+                plain = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", piece)
+                plain = re.sub(r"\x1b7|\x1b8|\x1b\[\(B", "", plain)
+                if plain.strip():
+                    visible.append(piece)
+            collapsed.append(visible[-1] if visible else "")
+        return "\n".join(collapsed)
 
     def to_html(self, input_text):
         input_text = self.collapse_prompt_redraws(input_text)
@@ -157,7 +165,7 @@ if __name__ == "__main__":
         sys.exit(1)
     
     input_file = sys.argv[1]
-    with open(input_file, "r") as f:
+    with open(input_file, "r", newline="") as f:
         input_text = f.read()
     
     #remove unprinted character \x03

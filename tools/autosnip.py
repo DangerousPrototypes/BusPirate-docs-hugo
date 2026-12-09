@@ -40,7 +40,7 @@ def close_capture(filename, file_handle, output):
     file_handle.write(output)
     file_handle.close()
 
-    with open(filename + ".vt1", "r", encoding="utf-8") as vt100_file:
+    with open(filename + ".vt1", "r", encoding="utf-8", newline="") as vt100_file:
         html_output = AnsiToHtml().to_html(vt100_file.read())
     with open(filename + ".html", "w", encoding="utf-8") as html_file:
         html_file.write(html_output)
@@ -57,6 +57,7 @@ def main():
     state_end = 3
     state = state_idle
     delay_time = 0
+    prompt_drain_delay = 0.25
 
     output = ""
     current_filename = None
@@ -129,7 +130,8 @@ def main():
 
             elif state == state_wait_prompt:
                 if "\x03" in data:
-                    state = state_idle
+                    state = state_delay
+                    delay_time = time.time() + prompt_drain_delay
                     if args.debug:
                         print("Prompt detected")
 
