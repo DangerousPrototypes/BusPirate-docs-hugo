@@ -130,7 +130,18 @@ class AnsiToHtml:
             else:
                 break
 
+    @staticmethod
+    def collapse_prompt_redraws(text):
+        # linenoise redraws the active line with CR + erase-line. Discard the
+        # overwritten line but leave ordinary CRLF output unchanged.
+        previous = None
+        while previous != text:
+            previous = text
+            text = re.sub(r"[^\n]*\r(\x1b\[[012]?K)", r"\1", text)
+        return text
+
     def to_html(self, input_text):
+        input_text = self.collapse_prompt_redraws(input_text)
         buf = []
         for token in self.tokenize(input_text):
             buf.append(token)

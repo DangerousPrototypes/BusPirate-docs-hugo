@@ -37,7 +37,6 @@ def close_capture(filename, file_handle, output):
     output = output.replace(" ", "&nbsp;")
     output = output.replace("\x03", "")
     output = output.replace("\x07", "")
-    output = output.replace("\x0d", "")
     file_handle.write(output)
     file_handle.close()
 

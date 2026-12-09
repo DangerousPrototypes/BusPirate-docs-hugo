@@ -15,6 +15,20 @@ class AnsiToHtmlTests(unittest.TestCase):
         output = AnsiToHtml().to_html("\x1b[38;2;1;2;3mDIO>\x1b[0m\x1b[2;8H f")
         self.assertEqual(output, '<span style="color:rgb(1,2,3)">DIO></span> f')
 
+    def test_linenose_prompt_redraw_keeps_only_final_line(self):
+        capture = (
+            "I2C> \x1b[0K\x1b[5C\r\x1b[0K\x1b[6CI2C> m"
+            "\x1b[0;95;49m [mode]\x1b[0m\x1b[0K\x1b[7C"
+            "\r\x1b[0K\x1b[6CI2C> m h\x1b[0m\x1b[0K\x1b[8C"
+            "\r\x1b[0K\x1b[6CI2C> m hiz\r\n"
+        )
+        output = AnsiToHtml().to_html(capture)
+        self.assertEqual(output, "I2C> m hiz\n")
+
+    def test_ordinary_crlf_is_not_collapsed(self):
+        output = AnsiToHtml().to_html("first\r\nsecond\r\n")
+        self.assertEqual(output, "first\nsecond\n")
+
 
 if __name__ == "__main__":
     unittest.main()
