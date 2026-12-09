@@ -21,12 +21,7 @@ def parse_arguments():
     parser.add_argument("-i", "--input", default="commands.txt")
     parser.add_argument("-o", "--output", default="../static/snippets/")
     parser.add_argument("-d", "--debug", action="store_true")
-    parser.add_argument(
-        "--toolbar",
-        choices=("on", "off"),
-        default="off",
-        help="Save this toolbar state to bpconfig.bp before capture (default: off)",
-    )
+    parser.add_argument("--toolbar", choices=("on", "off"), default="off")
     return parser.parse_args()
 
 
@@ -34,7 +29,7 @@ def read_commands(input_file, toolbar):
     commands = [(0, line) for line in toolbar_setup_commands(toolbar)]
     with open(input_file, "r", encoding="utf-8") as file:
         commands.extend((line_number, line.strip()) for line_number, line in enumerate(file, 1))
-    return deque(commands)
+    return commands
 
 
 def close_capture(filename, file_handle, output):
@@ -52,107 +47,96 @@ def close_capture(filename, file_handle, output):
         html_file.write(html_output)
 
 
-def update_last_prompt(received: str, pending: str) -> tuple[str, str]:
-    combined = pending + received
-    if "\x03" not in combined:
-        return last_line(combined), combined
-    marker = combined.rfind("\x03")
-    before_marker = combined[:marker]
-    prompt_start = before_marker.rfind("\n") + 1
-    return before_marker[prompt_start:], combined[marker + 1 :]
-
-
-def last_line(text: str) -> str:
-    line = text.rsplit("\n", 1)[-1]
-    return line[-4096:]
-
-
 def main():
     args = parse_arguments()
     commands = read_commands(args.input, args.toolbar)
+    html_file = None
 
     state_idle = 0
     state_wait_prompt = 1
     state_delay = 2
+    state_end = 3
     state = state_idle
-    delay_time = 0.0
-    prompt_settle_delay = 0.5
+    delay_time = 0
 
-    html_file = None
     output = ""
     current_filename = None
-    last_prompt = ""
-    prompt_buffer = ""
     vt100_query = "\x1b7\x1b[999;999H\x1b[6n\x1b8"
     vt100_data_last = ""
 
-    with Serial(args.port, args.baudrate, timeout=1) as serial:
+    with Serial(args.port, args.baudrate, timeout=1) as serial_conn:
         if args.debug:
             print(f"Connected to {args.port} at {args.baudrate} baud.")
 
-        while commands or state != state_idle or html_file is not None:
-            data = serial.read(serial.in_waiting).decode("utf-8", errors="ignore")
+        while state != state_end:
+            data = serial_conn.read(serial_conn.in_waiting).decode("utf-8", errors="ignore")
             if data:
                 if args.debug:
                     print(data, end="")
                 if html_file:
                     output += data.replace("<", "&lt")
-                last_prompt, prompt_buffer = update_last_prompt(data, prompt_buffer)
 
                 vt100_search = vt100_data_last + data
                 if vt100_query in vt100_search:
-                    serial.write(b"[24;80R")
+                    serial_conn.write(b"[24;80R")
                     vt100_data_last = ""
+                    if args.debug:
+                        print("VT100 query detected")
+                        print("Sent VT100 reply")
                 else:
                     vt100_data_last = data
 
-            now = time.time()
-            if state == state_wait_prompt:
-                if "\x03" in data:
-                    state = state_delay
-                    delay_time = now + prompt_settle_delay
-                continue
-
-            if state == state_delay:
-                if now >= delay_time:
-                    state = state_idle
-                continue
-
-            if not commands:
-                if html_file is not None:
-                    raise RuntimeError(f"capture {current_filename} is not closed with '# stop'")
-                break
-
-            line_number, line = commands.popleft()
-            try:
-                action = parse_script_line(line, line_number)
-            except ValueError as error:
-                raise SystemExit(f"Invalid capture script: {error}") from error
-
-            if isinstance(action, str):
-                if action == "stop":
-                    if html_file is None:
-                        raise SystemExit("No snippet file is open.")
-                    close_capture(current_filename, html_file, output)
-                    html_file = None
-                    output = ""
+            if state == state_idle:
+                if not commands:
+                    if html_file is not None:
+                        raise RuntimeError(f"capture {current_filename} is not closed with '# stop'")
+                    state = state_end
                     continue
 
-                if html_file is not None:
-                    close_capture(current_filename, html_file, output)
-                current_filename = args.output + action
-                html_file = open(current_filename + ".vt1", "w", encoding="utf-8")
-                output = last_prompt.replace("<", "&lt")
-                continue
+                line_number, line = commands.pop(0)
+                try:
+                    action = parse_script_line(line, line_number)
+                except ValueError as error:
+                    raise SystemExit(f"Invalid capture script: {error}") from error
 
-            serial.write(action.payload)
-            if action.append_enter:
-                serial.write(b"\r\n")
-            if action.wait == "prompt":
-                state = state_wait_prompt
-            else:
-                delay_time = now + action.wait
-                state = state_delay
+                if isinstance(action, str):
+                    if action == "stop":
+                        if html_file is None:
+                            raise SystemExit("No file to close.")
+                        close_capture(current_filename, html_file, output)
+                        html_file = None
+                        if args.debug:
+                            print("Closed file.")
+                    else:
+                        if html_file is not None:
+                            close_capture(current_filename, html_file, output)
+                        current_filename = args.output + action
+                        html_file = open(current_filename + ".vt1", "w", encoding="utf-8")
+                        output = ""
+                        serial_conn.write(b"\r")
+                        state = state_wait_prompt
+                        if args.debug:
+                            print(f"Saving output to {action}.")
+                    continue
+
+                serial_conn.write(action.payload)
+                if action.append_enter:
+                    serial_conn.write(b"\r")
+                if action.wait == "prompt":
+                    state = state_wait_prompt
+                else:
+                    state = state_delay
+                    delay_time = time.time() + action.wait
+
+            elif state == state_wait_prompt:
+                if "\x03" in data:
+                    state = state_idle
+                    if args.debug:
+                        print("Prompt detected")
+
+            elif state == state_delay:
+                if time.time() >= delay_time:
+                    state = state_idle
 
 
 if __name__ == "__main__":

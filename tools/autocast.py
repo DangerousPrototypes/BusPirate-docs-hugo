@@ -101,7 +101,7 @@ def main():
 
             if state == state_execute:
                 if now >= next_state_time:
-                    serial.write(b"\r\n")
+                    serial.write(b"\r")
                     if pending_action.wait == "prompt":
                         state = state_wait_prompt
                     else:

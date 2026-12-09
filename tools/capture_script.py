@@ -77,7 +77,7 @@ def parse_script_line(line: str, line_number: int) -> Union[CaptureAction, str]:
     if not command_text:
         if comment:
             return comment
-        return CaptureAction(b"\r\n", "prompt", comment=comment)
+        return CaptureAction(b"\r", "prompt", comment=comment)
 
     if not (command_text.startswith("<") and command_text.endswith(">")):
         return CaptureAction(command_text.encode("utf-8"), "prompt", append_enter=True, comment=comment)
