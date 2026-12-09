@@ -52,6 +52,21 @@ def close_capture(filename, file_handle, output):
         html_file.write(html_output)
 
 
+def update_last_prompt(received: str, pending: str) -> tuple[str, str]:
+    combined = pending + received
+    if "\x03" not in combined:
+        return last_line(combined), combined
+    marker = combined.rfind("\x03")
+    before_marker = combined[:marker]
+    prompt_start = before_marker.rfind("\n") + 1
+    return before_marker[prompt_start:], combined[marker + 1 :]
+
+
+def last_line(text: str) -> str:
+    line = text.rsplit("\n", 1)[-1]
+    return line[-4096:]
+
+
 def main():
     args = parse_arguments()
     commands = read_commands(args.input, args.toolbar)
@@ -61,10 +76,13 @@ def main():
     state_delay = 2
     state = state_idle
     delay_time = 0.0
+    prompt_settle_delay = 0.5
 
     html_file = None
     output = ""
     current_filename = None
+    last_prompt = ""
+    prompt_buffer = ""
     vt100_query = "\x1b7\x1b[999;999H\x1b[6n\x1b8"
     vt100_data_last = ""
 
@@ -79,6 +97,7 @@ def main():
                     print(data, end="")
                 if html_file:
                     output += data.replace("<", "&lt")
+                last_prompt, prompt_buffer = update_last_prompt(data, prompt_buffer)
 
                 vt100_search = vt100_data_last + data
                 if vt100_query in vt100_search:
@@ -90,7 +109,8 @@ def main():
             now = time.time()
             if state == state_wait_prompt:
                 if "\x03" in data:
-                    state = state_idle
+                    state = state_delay
+                    delay_time = now + prompt_settle_delay
                 continue
 
             if state == state_delay:
@@ -122,9 +142,7 @@ def main():
                     close_capture(current_filename, html_file, output)
                 current_filename = args.output + action
                 html_file = open(current_filename + ".vt1", "w", encoding="utf-8")
-                output = ""
-                serial.write(b"\r\n")
-                state = state_wait_prompt
+                output = last_prompt.replace("<", "&lt")
                 continue
 
             serial.write(action.payload)

@@ -260,6 +260,8 @@ The command-reference snippets and casts that do not require a specific attached
 python capture_cmdref.py -p COM34
 ```
 
+To work on one phase at a time, use `--snips-only` or `--casts-only`.
+
 The wrapper:
 
 1. Audits command-reference capture links and stops if a `cmdref-*` reference is neither included nor classified as an exception.

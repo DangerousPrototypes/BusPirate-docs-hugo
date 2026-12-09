@@ -72,6 +72,13 @@ def verify_outputs(snips: set[str], casts: set[str]) -> None:
     ]
     if missing:
         raise RuntimeError("missing generated captures: " + ", ".join(missing))
+    broken = []
+    for capture in snips:
+        content = (snippet_dir / f"{capture}.vt1").read_text(encoding="utf-8", errors="ignore")
+        if "Invalid&nbsp;command" in content or "Invalid command" in content:
+            broken.append(f"{capture}: invalid-command error")
+    if broken:
+        raise RuntimeError("broken snippet captures: " + ", ".join(broken))
 
 
 def command_for(tool: str, args: argparse.Namespace) -> list[str]:
@@ -98,17 +105,25 @@ def main() -> int:
     parser.add_argument("-b", "--baudrate", type=int, default=115200)
     parser.add_argument("-d", "--debug", action="store_true")
     parser.add_argument("--dry-run", action="store_true", help="audit and print commands without opening the serial port")
+    phase = parser.add_mutually_exclusive_group()
+    phase.add_argument("--snips-only", action="store_true", help="run only the static snippet phase")
+    phase.add_argument("--casts-only", action="store_true", help="run only the asciinema cast phase")
     args = parser.parse_args()
 
     if not report_coverage():
         return 1
-    commands = [command_for("autosnip.py", args), command_for("autocast.py", args)]
+    commands = []
+    if not args.casts_only:
+        commands.append(command_for("autosnip.py", args))
+    if not args.snips_only:
+        commands.append(command_for("autocast.py", args))
     for command in commands:
         print("$", " ".join(command))
         if not args.dry_run:
             subprocess.run(command, cwd=TOOLS_DIR, check=True)
     if not args.dry_run:
-        verify_outputs(capture_ids(MASTER_SNIP), capture_ids(MASTER_CAST))
+        verify_outputs(set() if args.casts_only else capture_ids(MASTER_SNIP),
+                       set() if args.snips_only else capture_ids(MASTER_CAST))
     return 0
 
 

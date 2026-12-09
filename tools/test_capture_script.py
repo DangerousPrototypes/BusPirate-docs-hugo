@@ -3,6 +3,7 @@
 
 import unittest
 
+from autosnip import update_last_prompt
 from capture_script import parse_script_line, toolbar_setup_commands
 
 
@@ -48,6 +49,18 @@ class CaptureScriptTests(unittest.TestCase):
         self.assertEqual(toolbar_setup_commands("off"), ["c", "3", "1", "x"])
         self.assertEqual(toolbar_setup_commands("on"), ["c", "3", "2", "x"])
         self.assertEqual(toolbar_setup_commands(None), [])
+
+    def test_prompt_extraction_uses_last_firmware_marker(self):
+        prompt, pending = update_last_prompt("old output\r\n\x1b[0mHiZ> \x03", "")
+        self.assertEqual(prompt, "\x1b[0mHiZ> ")
+        self.assertEqual(pending, "")
+
+    def test_prompt_extraction_handles_split_serial_reads(self):
+        prompt, pending = update_last_prompt("output\r\nHiZ> ", "")
+        self.assertEqual(prompt, "HiZ> ")
+        prompt, pending = update_last_prompt("\x03", pending)
+        self.assertEqual(prompt, "HiZ> ")
+        self.assertEqual(pending, "")
 
 
 if __name__ == "__main__":
