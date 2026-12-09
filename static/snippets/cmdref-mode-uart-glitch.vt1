@@ -1,21 +1,26 @@
-[38;2;150;203;89mHiZ>[0m&nbsp;
-[0K[5C
+[38;2;150;203;89mUART>[0m&nbsp;[0K[6C
 
-[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
-.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
-[38;2;150;203;89mHiZ>[0m&nbsp;[38;2;150;203;89mHiZ>[0m&nbsp;
-[0K[5C[38;2;150;203;89mHiZ>[0m&nbsp;
-g[0K[6C[38;2;150;203;89mHiZ>[0m&nbsp;
-gl[0K[7C[38;2;150;203;89mHiZ>[0m&nbsp;
-gli[0K[8C[38;2;150;203;89mHiZ>[0m&nbsp;
-glit[0K[9C[38;2;150;203;89mHiZ>[0m&nbsp;
-glitc[0K[10C[38;2;150;203;89mHiZ>[0m&nbsp;
-glitch[0K[11C[38;2;150;203;89mHiZ>[0m&nbsp;
-glitch&nbsp;[0K[12C[38;2;150;203;89mHiZ>[0m&nbsp;
-glitch&nbsp;-[0K[13C[38;2;150;203;89mHiZ>[0m&nbsp;
-glitch&nbsp;-h[0K[14C[38;2;150;203;89mHiZ>[0m&nbsp;
-glitch&nbsp;-h[0K[14C
+[38;2;150;203;89mUART>[0m&nbsp;[38;2;150;203;89mUART>[0m&nbsp;g[0;95;49m&nbsp;[pin][0m[0K[7C[38;2;150;203;89mUART>[0m&nbsp;gl[0;95;49mitch[0m[0K[8C[38;2;150;203;89mUART>[0m&nbsp;gli[0;95;49mtch[0m[0K[9C[38;2;150;203;89mUART>[0m&nbsp;glit[0;95;49mch[0m[0K[10C[38;2;150;203;89mUART>[0m&nbsp;glitc[0;95;49mh[0m[0K[11C[38;2;150;203;89mUART>[0m&nbsp;glitch[0K[12C[38;2;150;203;89mUART>[0m&nbsp;glitch&nbsp;[0K[13C[38;2;150;203;89mUART>[0m&nbsp;glitch&nbsp;-[0;95;49mc[0m[0K[14C[38;2;150;203;89mUART>[0m&nbsp;glitch&nbsp;-h[0K[15C[38;2;150;203;89mUART>[0m&nbsp;glitch&nbsp;-h[0K[15C
 
-[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
-glitch.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
-[38;2;150;203;89mHiZ>[0m&nbsp;
+usage:
+&nbsp;&nbsp;[38;2;191;165;48mglitch	[-h(elp)]&nbsp;[-c(onfig)]&nbsp;[-t&nbsp;&lttrg>]&nbsp;[-d&nbsp;&ltdelay>]&nbsp;[-w&nbsp;&ltwander>]&nbsp;[-g&nbsp;&lttime>]&nbsp;[-r&nbsp;&ltrecycle>]&nbsp;[-f&nbsp;&ltfailchar>]&nbsp;[-n&nbsp;&ltretries>]&nbsp;[-y&nbsp;&ltnoready>][0m
+
+[38;2;191;165;48mUART&nbsp;glitcher[0m
+
+options:
+&nbsp;&nbsp;[38;2;150;203;89m-c,&nbsp;--config[0m&nbsp;&nbsp;&nbsp;&nbsp;[38;2;191;165;48mshow&nbsp;configuration&nbsp;info[0m
+&nbsp;&nbsp;[38;2;150;203;89m-t,&nbsp;--trigger&nbsp;&lt1-255>[0m&nbsp;[38;2;191;165;48m[0m
+&nbsp;&nbsp;[38;2;150;203;89m-d,&nbsp;--delay&nbsp;&ltns*10>[0m&nbsp;[38;2;191;165;48m[0m
+&nbsp;&nbsp;[38;2;150;203;89m-w,&nbsp;--wander&nbsp;&ltns*10>[0m&nbsp;[38;2;191;165;48m[0m
+&nbsp;&nbsp;[38;2;150;203;89m-g,&nbsp;--glitchtime&nbsp;&ltns*10>[0m&nbsp;[38;2;191;165;48m[0m
+&nbsp;&nbsp;[38;2;150;203;89m-r,&nbsp;--recycle&nbsp;&ltms>[0m&nbsp;[38;2;191;165;48m[0m
+&nbsp;&nbsp;[38;2;150;203;89m-f,&nbsp;--failchar&nbsp;&lt1-255>[0m&nbsp;[38;2;191;165;48m[0m
+&nbsp;&nbsp;[38;2;150;203;89m-n,&nbsp;--retries&nbsp;&ltcount>[0m&nbsp;[38;2;191;165;48m[0m
+&nbsp;&nbsp;[38;2;150;203;89m-y,&nbsp;--noready&nbsp;&lt0|1>[0m&nbsp;[38;2;191;165;48m[0m
+&nbsp;&nbsp;[38;2;150;203;89m-h,&nbsp;--help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[0m[38;2;191;165;48mGet&nbsp;additional&nbsp;help[0m
+
+examples:
+&nbsp;&nbsp;[38;2;191;165;48mUART&nbsp;glitch&nbsp;generator.&nbsp;&nbsp;Note&nbsp;that&nbsp;times&nbsp;are&nbsp;in&nbsp;terms&nbsp;of&nbsp;nanoseconds&nbsp;*&nbsp;10;&nbsp;therefore,&nbsp;a&nbsp;setting&nbsp;of&nbsp;3&nbsp;=&nbsp;30ns
+&nbsp;&nbsp;[38;2;191;165;48mExit:[0m&nbsp;press&nbsp;Bus&nbsp;Pirate&nbsp;button
+[0m
+[38;2;150;203;89mUART>[0m&nbsp;

@@ -1,18 +1,17 @@
-[38;2;150;203;89mHiZ>[0m&nbsp;
-[0K[5C
+[38;2;150;203;89mHiZ>[0m&nbsp;[0K[5C
 
-[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
-.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
-[38;2;150;203;89mHiZ>[0m&nbsp;[38;2;150;203;89mHiZ>[0m&nbsp;
-[0K[5C[38;2;150;203;89mHiZ>[0m&nbsp;
-c[0K[6C[38;2;150;203;89mHiZ>[0m&nbsp;
-cl[0K[7C[38;2;150;203;89mHiZ>[0m&nbsp;
-cls[0K[8C[38;2;150;203;89mHiZ>[0m&nbsp;
-cls&nbsp;[0K[9C[38;2;150;203;89mHiZ>[0m&nbsp;
-cls&nbsp;-[0K[10C[38;2;150;203;89mHiZ>[0m&nbsp;
-cls&nbsp;-h[0K[11C[38;2;150;203;89mHiZ>[0m&nbsp;
-cls&nbsp;-h[0K[11C
+[38;2;150;203;89mHiZ>[0m&nbsp;[38;2;150;203;89mHiZ>[0m&nbsp;c[0K[6C[38;2;150;203;89mHiZ>[0m&nbsp;cl[0;95;49ms[0m[0K[7C[38;2;150;203;89mHiZ>[0m&nbsp;cls[0K[8C[38;2;150;203;89mHiZ>[0m&nbsp;cls&nbsp;[0K[9C[38;2;150;203;89mHiZ>[0m&nbsp;cls&nbsp;-[0;95;49mh[0m[0K[10C[38;2;150;203;89mHiZ>[0m&nbsp;cls&nbsp;-h[0K[11C[38;2;150;203;89mHiZ>[0m&nbsp;cls&nbsp;-h[0K[11C
 
-[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
-cls.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
+usage:
+&nbsp;&nbsp;[38;2;191;165;48mcls[0m
+
+[38;2;191;165;48mClear&nbsp;and&nbsp;reset&nbsp;the&nbsp;terminal[0m
+
+options:
+&nbsp;&nbsp;[38;2;150;203;89m-h,&nbsp;--help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[0m[38;2;191;165;48mGet&nbsp;additional&nbsp;help[0m
+
+examples:
+&nbsp;&nbsp;[38;2;191;165;48mClear&nbsp;and&nbsp;refresh&nbsp;the&nbsp;terminal&nbsp;screen:[0m&nbsp;cls
+&nbsp;&nbsp;[38;2;191;165;48mNote:&nbsp;will&nbsp;attempt&nbsp;to&nbsp;detect&nbsp;and&nbsp;initialize&nbsp;VT100&nbsp;ANSI&nbsp;terminal
+[0m
 [38;2;150;203;89mHiZ>[0m&nbsp;

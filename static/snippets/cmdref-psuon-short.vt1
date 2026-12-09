@@ -1,18 +1,12 @@
-[38;2;150;203;89mHiZ>[0m&nbsp;
-[0K[5C
+[38;2;150;203;89m2WIRE>[0m&nbsp;[0K[7C
 
-[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
-.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
-[38;2;150;203;89mHiZ>[0m&nbsp;[38;2;150;203;89mHiZ>[0m&nbsp;
-[0K[5C[38;2;150;203;89mHiZ>[0m&nbsp;
-W[0K[6C[38;2;150;203;89mHiZ>[0m&nbsp;
-W&nbsp;[0K[7C[38;2;150;203;89mHiZ>[0m&nbsp;
-W&nbsp;5[0K[8C[38;2;150;203;89mHiZ>[0m&nbsp;
-W&nbsp;5&nbsp;[0K[9C[38;2;150;203;89mHiZ>[0m&nbsp;
-W&nbsp;5&nbsp;5[0K[10C[38;2;150;203;89mHiZ>[0m&nbsp;
-W&nbsp;5&nbsp;50[0K[11C[38;2;150;203;89mHiZ>[0m&nbsp;
-W&nbsp;5&nbsp;50[0K[11C
+[38;2;150;203;89m2WIRE>[0m&nbsp;[38;2;150;203;89m2WIRE>[0m&nbsp;W[0;95;49m&nbsp;[volts][0m[0K[8C[38;2;150;203;89m2WIRE>[0m&nbsp;W&nbsp;[0;95;49m&nbsp;[volts][0m[0K[9C[38;2;150;203;89m2WIRE>[0m&nbsp;W&nbsp;5[0K[10C[38;2;150;203;89m2WIRE>[0m&nbsp;W&nbsp;5&nbsp;[0;95;49m&nbsp;[mA][0m[0K[11C[38;2;150;203;89m2WIRE>[0m&nbsp;W&nbsp;5&nbsp;5[0K[12C[38;2;150;203;89m2WIRE>[0m&nbsp;W&nbsp;5&nbsp;50[0K[13C[38;2;150;203;89m2WIRE>[0m&nbsp;W&nbsp;5&nbsp;50[0K[13C
 
-[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
-W.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
-[38;2;150;203;89mHiZ>[0m&nbsp;
+[38;2;83;166;230m5.00[0mV[38;2;191;165;48m&nbsp;requested,&nbsp;closest&nbsp;value:&nbsp;[38;2;83;166;230m5.00[0mV
+[38;2;83;166;230m50.0[0mmA[38;2;191;165;48m&nbsp;requested,&nbsp;closest&nbsp;value:&nbsp;[38;2;83;166;230m50.0[0mmA
+[38;2;191;165;48mUndervoltage&nbsp;limit:&nbsp;[38;2;83;166;230m4.50[0mV&nbsp;(10%)
+
+[38;2;191;165;48mPower&nbsp;supply:&nbsp;&nbsp;[0mEnabled
+[38;2;191;165;48mVreg&nbsp;output:&nbsp;[38;2;83;166;230m4.9[0mV[38;2;191;165;48m,&nbsp;Vref/Vout&nbsp;pin:&nbsp;[38;2;83;166;230m4.9[0mV[38;2;191;165;48m,&nbsp;Current:&nbsp;[38;2;83;166;230m10.9[0mmA[38;2;191;165;48m
+[0m[0m
+[38;2;150;203;89m2WIRE>[0m&nbsp;

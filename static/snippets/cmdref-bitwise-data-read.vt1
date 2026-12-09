@@ -1,14 +1,10 @@
-[38;2;150;203;89mHiZ>[0m&nbsp;
-[0K[5C
+[38;2;150;203;89m2WIRE>[0m&nbsp;[0K[7C
 
-[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
-.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
-[38;2;150;203;89mHiZ>[0m&nbsp;[38;2;150;203;89mHiZ>[0m&nbsp;
-[0K[5C[38;2;150;203;89mHiZ>[0m&nbsp;
->[0K[6C[38;2;150;203;89mHiZ>[0m&nbsp;
->.[0K[7C[38;2;150;203;89mHiZ>[0m&nbsp;
->.[0K[7C
+[38;2;150;203;89m2WIRE>[0m&nbsp;[38;2;150;203;89m2WIRE>[0m&nbsp;>[0K[8C[38;2;150;203;89m2WIRE>[0m&nbsp;>.[0K[9C[38;2;150;203;89m2WIRE>[0m&nbsp;>.[0K[9C
 
-[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
->..&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
-[38;2;150;203;89mHiZ>[0m&nbsp;
+
+[38;2;191;48;48mError:[0m&nbsp;No&nbsp;voltage&nbsp;detected&nbsp;on&nbsp;VOUT/VREF&nbsp;pin
+[38;2;191;165;48mHint:&nbsp;Use&nbsp;W&nbsp;to&nbsp;enable&nbsp;power,&nbsp;or&nbsp;attach&nbsp;an&nbsp;external&nbsp;supply[0m
+
+[38;2;191;165;48mRead&nbsp;data:[0m&nbsp;[38;2;83;166;230m0[0m
+[38;2;150;203;89m2WIRE>[0m&nbsp;

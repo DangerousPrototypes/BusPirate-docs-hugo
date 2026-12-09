@@ -1,20 +1,38 @@
-[38;2;150;203;89mHiZ>[0m&nbsp;
-[0K[5C
+[38;2;150;203;89mHiZ>[0m&nbsp;[0K[5C
 
-[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
-.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
-[38;2;150;203;89mHiZ>[0m&nbsp;[38;2;150;203;89mHiZ>[0m&nbsp;
-[0K[5C[38;2;150;203;89mHiZ>[0m&nbsp;
-l[0K[6C[38;2;150;203;89mHiZ>[0m&nbsp;
-lo[0K[7C[38;2;150;203;89mHiZ>[0m&nbsp;
-log[0K[8C[38;2;150;203;89mHiZ>[0m&nbsp;
-logi[0K[9C[38;2;150;203;89mHiZ>[0m&nbsp;
-logic[0K[10C[38;2;150;203;89mHiZ>[0m&nbsp;
-logic&nbsp;[0K[11C[38;2;150;203;89mHiZ>[0m&nbsp;
-logic&nbsp;-[0K[12C[38;2;150;203;89mHiZ>[0m&nbsp;
-logic&nbsp;-h[0K[13C[38;2;150;203;89mHiZ>[0m&nbsp;
-logic&nbsp;-h[0K[13C
+[38;2;150;203;89mHiZ>[0m&nbsp;[38;2;150;203;89mHiZ>[0m&nbsp;l[0K[6C[38;2;150;203;89mHiZ>[0m&nbsp;lo[0;95;49mgic[0m[0K[7C[38;2;150;203;89mHiZ>[0m&nbsp;log[0;95;49mic[0m[0K[8C[38;2;150;203;89mHiZ>[0m&nbsp;logi[0;95;49mc[0m[0K[9C[38;2;150;203;89mHiZ>[0m&nbsp;logic[0;95;49m&nbsp;start[0m[0K[10C[38;2;150;203;89mHiZ>[0m&nbsp;logic&nbsp;[0;95;49m&nbsp;start[0m[0K[11C[38;2;150;203;89mHiZ>[0m&nbsp;logic&nbsp;-[0;95;49mi[0m[0K[12C[38;2;150;203;89mHiZ>[0m&nbsp;logic&nbsp;-h[0K[13C[38;2;150;203;89mHiZ>[0m&nbsp;logic&nbsp;-h[0K[13C
 
-[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
-logic.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
+usage:
+&nbsp;&nbsp;[38;2;191;165;48mlogic&nbsp;analyzer&nbsp;usage[0m
+
+[38;2;191;165;48mlogic&nbsp;analyzer&nbsp;control[0m
+
+actions:
+&nbsp;&nbsp;[38;2;150;203;89mstart[0m&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[38;2;191;165;48mstart&nbsp;logic&nbsp;analyzer[0m
+&nbsp;&nbsp;[38;2;150;203;89mstop[0m&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[38;2;191;165;48mstop&nbsp;logic&nbsp;analyzer[0m
+&nbsp;&nbsp;[38;2;150;203;89mhide[0m&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[38;2;191;165;48mhide&nbsp;logic&nbsp;graph[0m
+&nbsp;&nbsp;[38;2;150;203;89mshow[0m&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[38;2;191;165;48mshow&nbsp;logic&nbsp;graph[0m
+&nbsp;&nbsp;[38;2;150;203;89mnav[0m&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[38;2;191;165;48mnavigate&nbsp;logic&nbsp;graph&nbsp;with&nbsp;arrow&nbsp;keys,&nbsp;x&nbsp;to&nbsp;exit[0m
+
+options:
+&nbsp;&nbsp;[38;2;150;203;89m-i,&nbsp;--info[0m&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[38;2;191;165;48mshow&nbsp;configuration&nbsp;info[0m
+&nbsp;&nbsp;[38;2;150;203;89m-o,&nbsp;--oversample&nbsp;&ltrate>[0m&nbsp;[38;2;191;165;48mset&nbsp;oversample&nbsp;rate,&nbsp;multiplies&nbsp;the&nbsp;sample&nbsp;frequency[0m
+&nbsp;&nbsp;[38;2;150;203;89m-f,&nbsp;--frequency&nbsp;&ltfreq>[0m&nbsp;[38;2;191;165;48mset&nbsp;sample&nbsp;frequency&nbsp;in&nbsp;Hz[0m
+&nbsp;&nbsp;[38;2;150;203;89m-0,&nbsp;--lowchar&nbsp;&ltchar>[0m&nbsp;[38;2;191;165;48mset&nbsp;character&nbsp;used&nbsp;for&nbsp;low&nbsp;in&nbsp;graph&nbsp;(ex:_)[0m
+&nbsp;&nbsp;[38;2;150;203;89m-1,&nbsp;--highchar&nbsp;&ltchar>[0m&nbsp;[38;2;191;165;48mset&nbsp;character&nbsp;used&nbsp;for&nbsp;high&nbsp;in&nbsp;graph&nbsp;(ex:*)[0m
+&nbsp;&nbsp;[38;2;150;203;89m-d,&nbsp;--debug&nbsp;&ltlevel>[0m&nbsp;[38;2;191;165;48mset&nbsp;debug&nbsp;level:&nbsp;0-2[0m
+&nbsp;&nbsp;[38;2;150;203;89m-b,&nbsp;--base&nbsp;&ltpin>[0m&nbsp;[38;2;191;165;48mshow&nbsp;configuration&nbsp;info[0m
+&nbsp;&nbsp;[38;2;150;203;89m-h,&nbsp;--help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[0m[38;2;191;165;48mGet&nbsp;additional&nbsp;help[0m
+
+examples:
+&nbsp;&nbsp;[38;2;191;165;48mlogic	[start|stop|hide|show|nav]
+&nbsp;&nbsp;[38;2;191;165;48m	[-i]&nbsp;[-g]&nbsp;[-o&nbsp;oversample]&nbsp;[-f&nbsp;frequency]&nbsp;[-d&nbsp;debug]
+&nbsp;&nbsp;[38;2;191;165;48mstart&nbsp;logic&nbsp;analyzer:[0m&nbsp;logic&nbsp;start
+&nbsp;&nbsp;[38;2;191;165;48mstop&nbsp;logic&nbsp;analyzer:[0m&nbsp;logic&nbsp;stop
+&nbsp;&nbsp;[38;2;191;165;48mhide&nbsp;logic&nbsp;analyzer:[0m&nbsp;logic&nbsp;hide
+&nbsp;&nbsp;[38;2;191;165;48mshow&nbsp;logic&nbsp;analyzer:[0m&nbsp;logic&nbsp;show
+&nbsp;&nbsp;[38;2;191;165;48mnavigate&nbsp;logic&nbsp;analyzer:[0m&nbsp;logic&nbsp;nav
+&nbsp;&nbsp;[38;2;191;165;48mconfigure&nbsp;logic&nbsp;analyzer:[0m&nbsp;logic&nbsp;-i&nbsp;-o&nbsp;8&nbsp;-f&nbsp;1000000&nbsp;-d&nbsp;0
+&nbsp;&nbsp;[38;2;191;165;48mset&nbsp;base&nbsp;pin&nbsp;(0=bufdir,&nbsp;8=bufio):[0m&nbsp;-b:&nbsp;logic&nbsp;-b&nbsp;8
+[0m
 [38;2;150;203;89mHiZ>[0m&nbsp;

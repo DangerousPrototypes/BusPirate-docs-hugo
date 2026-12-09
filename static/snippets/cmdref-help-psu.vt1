@@ -1,16 +1,25 @@
-[38;2;150;203;89mHiZ>[0m&nbsp;
-[0K[5C
+[38;2;191;165;48mMode:[0m&nbsp;Auto[0m
+[38;2;150;203;89mHiZ>[0m&nbsp;[38;2;150;203;89mHiZ>[0m&nbsp;W[0;95;49m&nbsp;[volts][0m[0K[6C[38;2;150;203;89mHiZ>[0m&nbsp;W&nbsp;[0;95;49m&nbsp;[volts][0m[0K[7C[38;2;150;203;89mHiZ>[0m&nbsp;W&nbsp;-[0;95;49mu&nbsp;&lt%>[0m[0K[8C[38;2;150;203;89mHiZ>[0m&nbsp;W&nbsp;-h[0K[9C[38;2;150;203;89mHiZ>[0m&nbsp;W&nbsp;-h[0K[9C
 
-[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
-.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
-[38;2;150;203;89mHiZ>[0m&nbsp;[38;2;150;203;89mHiZ>[0m&nbsp;
-[0K[5C[38;2;150;203;89mHiZ>[0m&nbsp;
-W[0K[6C[38;2;150;203;89mHiZ>[0m&nbsp;
-W&nbsp;[0K[7C[38;2;150;203;89mHiZ>[0m&nbsp;
-W&nbsp;-[0K[8C[38;2;150;203;89mHiZ>[0m&nbsp;
-W&nbsp;-h[0K[9C[38;2;150;203;89mHiZ>[0m&nbsp;
-W&nbsp;-h[0K[9C
+usage:
+&nbsp;&nbsp;[38;2;191;165;48mw|W	[volts]&nbsp;[current]&nbsp;[-u&nbsp;&lt%>][0m
 
-[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
-W.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
+[38;2;191;165;48mW&nbsp;-&nbsp;enable&nbsp;onboard&nbsp;power&nbsp;supply,&nbsp;show&nbsp;configuration&nbsp;menu.[0m
+
+positional&nbsp;arguments:
+&nbsp;&nbsp;[38;2;150;203;89m[volts][0m&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[38;2;191;165;48mVoltage,&nbsp;0.8-5.0volts[0m
+&nbsp;&nbsp;[38;2;150;203;89m[current][0m&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[38;2;191;165;48mCurrent&nbsp;limit,&nbsp;0-500mA[0m
+
+options:
+&nbsp;&nbsp;[38;2;150;203;89m-u,&nbsp;--undervoltage&nbsp;&lt%>[0m&nbsp;[38;2;191;165;48mUndervoltage&nbsp;limit&nbsp;&ltpercent>[0m
+&nbsp;&nbsp;[38;2;150;203;89m-h,&nbsp;--help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[0m[38;2;191;165;48mGet&nbsp;additional&nbsp;help[0m
+
+examples:
+&nbsp;&nbsp;[38;2;191;165;48mDisable:[0m&nbsp;w
+&nbsp;&nbsp;[38;2;191;165;48mEnable,&nbsp;with&nbsp;menu:[0m&nbsp;W
+&nbsp;&nbsp;[38;2;191;165;48mEnable&nbsp;5v,&nbsp;50mA&nbsp;fuse,&nbsp;10%&nbsp;undervoltage&nbsp;limit:[0m&nbsp;W&nbsp;5&nbsp;50
+&nbsp;&nbsp;[38;2;191;165;48mEnable&nbsp;3.3v,&nbsp;300mA&nbsp;default&nbsp;fuse,&nbsp;10%&nbsp;undervoltage&nbsp;limit:[0m&nbsp;W&nbsp;3.3
+&nbsp;&nbsp;[38;2;191;165;48mEnable&nbsp;3.3v,&nbsp;100mA&nbsp;fuse,&nbsp;20%&nbsp;undervoltage&nbsp;limit:[0m&nbsp;W&nbsp;3.3&nbsp;100&nbsp;-u&nbsp;20
+&nbsp;&nbsp;[38;2;191;165;48mEnable&nbsp;3.3v,&nbsp;no&nbsp;fuse,&nbsp;no&nbsp;undervoltage&nbsp;limit:[0m&nbsp;W&nbsp;3.3&nbsp;0&nbsp;-u&nbsp;100
+[0m
 [38;2;150;203;89mHiZ>[0m&nbsp;
