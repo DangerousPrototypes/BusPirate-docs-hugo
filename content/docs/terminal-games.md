@@ -9,10 +9,6 @@ Neon colors, real-time action, and enough blinking cursors to make your scope je
 
 All games can be started in any mode where global commands are available. Use at least an 80×24 VT100-compatible terminal with ANSI color. Type the command, press Enter, and use **q** to quit. For the current in-firmware description, run `<command> -h`.
 
-## Quick reference
-
-{{% readfile "/_common/terminal-games-summary.md" %}}
-
 ## Arcade
 
 White-knuckle action at terminal speed.
@@ -281,9 +277,9 @@ The gallows are made of soldering iron and copper wire. Incomplete words glow in
 | **Controls** | **a-z** to guess, **q** to quit |
 | **Objective** | Guess the word before the drawing is complete |
 
-## Source
+## Quick reference
 
-The latest descriptions and retro artwork are based on the [Arcade Pirate forum announcement](https://forum.buspirate.com/t/arcade-pirate-retro-games-in-the-latest-experimental-build/1447).
+{{% readfile "/_common/terminal-games-summary.md" %}}
 
 ## Get a Bus Pirate
 

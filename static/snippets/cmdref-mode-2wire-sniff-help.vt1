@@ -1,13 +1,20 @@
-[38;2;150;203;89m2WIRE>[0m&nbsp;sniff&nbsp;-h
-usage:
-[38;2;191;165;48msniff&nbsp;[-q][0m
-[38;2;191;165;48mStart&nbsp;the&nbsp;2WIRE&nbsp;sniffer:&nbsp;sniff[0m
-[38;2;191;165;48m[0m
-[38;2;191;165;48mSniffs&nbsp;SLE4442&nbsp;style&nbsp;8bit&nbsp;I2C-like&nbsp;protocols&nbsp;(no&nbsp;NAK/ACK)[0m
-[38;2;191;165;48mBased&nbsp;on&nbsp;pico-i2c-sniff&nbsp;by&nbsp;@jjsch-dev&nbsp;https://github.com/jjsch-dev/pico_i2c_sniffer[0m
-[38;2;191;165;48mMax&nbsp;speed:&nbsp;500kHz[0m
+[38;2;150;203;89mHiZ>[0m&nbsp;
+[0K[5C
 
-[38;2;191;165;48mI2C&nbsp;sniffer[0m
-[38;2;150;203;89mh[0m	[38;2;191;165;48mGet&nbsp;additional&nbsp;help[0m
-[0m
-[38;2;150;203;89m2WIRE>[0m&nbsp;
+[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
+.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
+[38;2;150;203;89mHiZ>[0m&nbsp;[38;2;150;203;89mHiZ>[0m&nbsp;
+[0K[5C[38;2;150;203;89mHiZ>[0m&nbsp;
+s[0K[6C[38;2;150;203;89mHiZ>[0m&nbsp;
+sn[0K[7C[38;2;150;203;89mHiZ>[0m&nbsp;
+sni[0K[8C[38;2;150;203;89mHiZ>[0m&nbsp;
+snif[0K[9C[38;2;150;203;89mHiZ>[0m&nbsp;
+sniff[0K[10C[38;2;150;203;89mHiZ>[0m&nbsp;
+sniff&nbsp;[0K[11C[38;2;150;203;89mHiZ>[0m&nbsp;
+sniff&nbsp;-[0K[12C[38;2;150;203;89mHiZ>[0m&nbsp;
+sniff&nbsp;-h[0K[13C[38;2;150;203;89mHiZ>[0m&nbsp;
+sniff&nbsp;-h[0K[13C
+
+[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
+sniff.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
+[38;2;150;203;89mHiZ>[0m&nbsp;

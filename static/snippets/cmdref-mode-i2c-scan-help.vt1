@@ -1,11 +1,19 @@
-[38;2;150;203;89mI2C>[0m&nbsp;scan&nbsp;-h
-usage:
-[38;2;191;165;48mscan	[-v(erbose)]&nbsp;[-h(elp)][0m
-[38;2;191;165;48mScan&nbsp;I2C&nbsp;address&nbsp;space:&nbsp;scan[0m
-[38;2;191;165;48mScan,&nbsp;list&nbsp;possible&nbsp;part&nbsp;numbers:&nbsp;scan&nbsp;-v[0m
+[38;2;150;203;89mHiZ>[0m&nbsp;
+[0K[5C
 
-[38;2;191;165;48mscan&nbsp;I2C&nbsp;addresses,&nbsp;with&nbsp;optional&nbsp;part&nbsp;number[0m
-[38;2;150;203;89m-v[0m	[38;2;191;165;48mVerbose&nbsp;mode,&nbsp;print&nbsp;potential&nbsp;part&nbsp;numbers[0m
-[38;2;150;203;89m-h[0m	[38;2;191;165;48mGet&nbsp;additional&nbsp;help[0m
-[0m
-[38;2;150;203;89mI2C>[0m&nbsp;
+[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
+.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
+[38;2;150;203;89mHiZ>[0m&nbsp;[38;2;150;203;89mHiZ>[0m&nbsp;
+[0K[5C[38;2;150;203;89mHiZ>[0m&nbsp;
+s[0K[6C[38;2;150;203;89mHiZ>[0m&nbsp;
+sc[0K[7C[38;2;150;203;89mHiZ>[0m&nbsp;
+sca[0K[8C[38;2;150;203;89mHiZ>[0m&nbsp;
+scan[0K[9C[38;2;150;203;89mHiZ>[0m&nbsp;
+scan&nbsp;[0K[10C[38;2;150;203;89mHiZ>[0m&nbsp;
+scan&nbsp;-[0K[11C[38;2;150;203;89mHiZ>[0m&nbsp;
+scan&nbsp;-h[0K[12C[38;2;150;203;89mHiZ>[0m&nbsp;
+scan&nbsp;-h[0K[12C
+
+[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
+scan.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
+[38;2;150;203;89mHiZ>[0m&nbsp;

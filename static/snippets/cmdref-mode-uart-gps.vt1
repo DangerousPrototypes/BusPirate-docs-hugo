@@ -1,10 +1,18 @@
-[38;2;150;203;89mUART>[0m&nbsp;gps&nbsp;-h
-usage:
-[38;2;191;165;48mgps	[-h(elp)][0m
-[38;2;191;165;48mDecode&nbsp;GPS&nbsp;NMEA&nbsp;packets:&nbsp;gps[0m
-[38;2;191;165;48mExit:&nbsp;press&nbsp;any&nbsp;key[0m
+[38;2;150;203;89mHiZ>[0m&nbsp;
+[0K[5C
 
-[38;2;191;165;48mparse&nbsp;NMEA&nbsp;GPS&nbsp;data[0m
-[38;2;150;203;89m-h[0m	[38;2;191;165;48mGet&nbsp;additional&nbsp;help[0m
-[0m
-[38;2;150;203;89mUART>[0m&nbsp;
+[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
+.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
+[38;2;150;203;89mHiZ>[0m&nbsp;[38;2;150;203;89mHiZ>[0m&nbsp;
+[0K[5C7[?25l[21;0H[38;2;0;0;0;48;2;179;175;175m&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[0m[23;0H[8XOFF	[8X-	[8X-	[8X-	[8X-	[8X-	[8X-	[8X-	[8X-	[8XGND	[24;0H[8X[38;2;83;166;230m0.0[0mV	[8X[38;2;83;166;230m0.0[0mV	[8X[38;2;83;166;230m0.0[0mV	[8X[38;2;83;166;230m0.0[0mV	[8X[38;2;83;166;230m0.0[0mV	[8X[38;2;83;166;230m0.0[0mV	[8X[38;2;83;166;230m0.0[0mV	[8X[38;2;83;166;230m0.0[0mV	[8X[38;2;83;166;230m0.0[0mV	[8XGND8[?25h[38;2;150;203;89mHiZ>[0m&nbsp;
+g[0K[6C[38;2;150;203;89mHiZ>[0m&nbsp;
+gp[0K[7C[38;2;150;203;89mHiZ>[0m&nbsp;
+gps[0K[8C[38;2;150;203;89mHiZ>[0m&nbsp;
+gps&nbsp;[0K[9C[38;2;150;203;89mHiZ>[0m&nbsp;
+gps&nbsp;-[0K[10C[38;2;150;203;89mHiZ>[0m&nbsp;
+gps&nbsp;-h[0K[11C[38;2;150;203;89mHiZ>[0m&nbsp;
+gps&nbsp;-h[0K[11C
+
+[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
+gps.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
+[38;2;150;203;89mHiZ>[0m&nbsp;

@@ -1,22 +1,20 @@
-[38;2;150;203;89mHiZ>[0m&nbsp;m
+[38;2;150;203;89mHiZ>[0m&nbsp;
+[0K[5C
 
-[38;2;191;165;48mMode&nbsp;selection[0m
-&nbsp;1.&nbsp;[38;2;191;165;48mHiZ[0m
-&nbsp;2.&nbsp;[38;2;191;165;48m1WIRE[0m
-&nbsp;3.&nbsp;[38;2;191;165;48mUART[0m
-&nbsp;4.&nbsp;[38;2;191;165;48mHDUART[0m
-&nbsp;5.&nbsp;[38;2;191;165;48mI2C[0m
-&nbsp;6.&nbsp;[38;2;191;165;48mSPI[0m
-&nbsp;7.&nbsp;[38;2;191;165;48m2WIRE[0m
-&nbsp;8.&nbsp;[38;2;191;165;48m3WIRE[0m
-&nbsp;9.&nbsp;[38;2;191;165;48mDIO[0m
-&nbsp;10.&nbsp;[38;2;191;165;48mLED[0m
-&nbsp;11.&nbsp;[38;2;191;165;48mINFRARED[0m
-&nbsp;12.&nbsp;[38;2;191;165;48mJTAG[0m
-&nbsp;13.&nbsp;[38;2;191;165;48mPS2[0m
-&nbsp;14.&nbsp;[38;2;191;165;48mUSB[0m
+[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
+.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
+[38;2;150;203;89mHiZ>[0m&nbsp;[38;2;150;203;89mHiZ>[0m&nbsp;
+[0K[5C[38;2;150;203;89mHiZ>[0m&nbsp;
+m[0K[6C[38;2;150;203;89mHiZ>[0m&nbsp;
+m[0K[6C
 
-[38;2;150;203;89mx&nbsp;to&nbsp;exit&nbsp;>[0m&nbsp;1
+[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
+m.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
+[38;2;150;203;89mHiZ>[0m&nbsp;[38;2;150;203;89mHiZ>[0m&nbsp;
+[0K[5C[38;2;150;203;89mHiZ>[0m&nbsp;
+x[0K[6C[38;2;150;203;89mHiZ>[0m&nbsp;
+x[0K[6C
 
-[38;2;191;165;48mMode:[0m&nbsp;HiZ
-[38;2;150;203;89mHiZ>[0m
+[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
+x.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
+[38;2;150;203;89mHiZ>[0m&nbsp;

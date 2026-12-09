@@ -1,14 +1,21 @@
-[38;2;150;203;89mHiZ>[0m&nbsp;pause&nbsp;-h
-usage:
-[38;2;191;165;48mpause&nbsp;and&nbsp;wait&nbsp;for&nbsp;any&nbsp;key:&nbsp;pause[0m
-[38;2;191;165;48mpause&nbsp;and&nbsp;wait&nbsp;for&nbsp;button&nbsp;press:&nbsp;pause&nbsp;-b[0m
-[38;2;191;165;48mpause&nbsp;and&nbsp;wait&nbsp;for&nbsp;button&nbsp;or&nbsp;any&nbsp;key:&nbsp;pause&nbsp;-b&nbsp;-k[0m
-[38;2;191;165;48m'x'&nbsp;key&nbsp;to&nbsp;exit&nbsp;(e.g.&nbsp;script&nbsp;mode):&nbsp;pause&nbsp;-x[0m
-
-[38;2;191;165;48mPause&nbsp;for&nbsp;user&nbsp;input,&nbsp;optional&nbsp;exit[0m
-[38;2;150;203;89m-k[0m	[38;2;191;165;48mPress&nbsp;any&nbsp;key&nbsp;to&nbsp;continue&nbsp;(default)[0m
-[38;2;150;203;89m-b[0m	[38;2;191;165;48mPress&nbsp;the&nbsp;Bus&nbsp;Pirate&nbsp;button&nbsp;to&nbsp;continue[0m
-[38;2;150;203;89m-x[0m	[38;2;191;165;48m'x'&nbsp;key&nbsp;to&nbsp;exit&nbsp;(e.g.&nbsp;script&nbsp;mode)[0m
-[38;2;150;203;89m-h[0m	[38;2;191;165;48mGet&nbsp;additional&nbsp;help[0m
-[0m
 [38;2;150;203;89mHiZ>[0m&nbsp;
+[0K[5C
+
+[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
+.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
+[38;2;150;203;89mHiZ>[0m&nbsp;[38;2;150;203;89mHiZ>[0m&nbsp;
+[0K[5C[38;2;150;203;89mHiZ>[0m&nbsp;
+p[0K[6C[38;2;150;203;89mHiZ>[0m&nbsp;
+pa[0K[7C[38;2;150;203;89mHiZ>[0m&nbsp;
+pau[0K[8C[38;2;150;203;89mHiZ>[0m&nbsp;
+paus[0K[9C[38;2;150;203;89mHiZ>[0m&nbsp;
+pause[0K[10C[38;2;150;203;89mHiZ>[0m&nbsp;
+pause&nbsp;[0K[11C[38;2;150;203;89mHiZ>[0m&nbsp;
+pause&nbsp;-[0K[12C[38;2;150;203;89mHiZ>[0m&nbsp;
+pause&nbsp;-h[0K[13C[38;2;150;203;89mHiZ>[0m&nbsp;
+pause&nbsp;-h[0K[13C
+
+[38;2;191;165;48mInvalid&nbsp;command:&nbsp;
+pause.&nbsp;Type&nbsp;?&nbsp;for&nbsp;help.[0m
+[38;2;150;203;89mHiZ>[0m&nbsp;[38;2;150;203;89mHiZ>[0m&nbsp;
+[0K[5C
