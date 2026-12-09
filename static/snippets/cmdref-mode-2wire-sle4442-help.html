@@ -1,1 +1,43 @@
 <span style="color:rgb(150,203,89)">2WIRE></span>&nbsp;
+
+<span style="color:rgb(150,203,89)">2WIRE></span>&nbsp;<span style="color:rgb(150,203,89)">2WIRE></span>&nbsp;s<span style="color:#F5F"><span style="background-color:#000">cript</span></span><span style="color:rgb(150,203,89)">2WIRE></span>&nbsp;sl<span style="color:#F5F"><span style="background-color:#000">e4442</span></span><span style="color:rgb(150,203,89)">2WIRE></span>&nbsp;sle<span style="color:#F5F"><span style="background-color:#000">4442</span></span><span style="color:rgb(150,203,89)">2WIRE></span>&nbsp;sle4<span style="color:#F5F"><span style="background-color:#000">442</span></span><span style="color:rgb(150,203,89)">2WIRE></span>&nbsp;sle44<span style="color:#F5F"><span style="background-color:#000">42</span></span><span style="color:rgb(150,203,89)">2WIRE></span>&nbsp;sle444<span style="color:#F5F"><span style="background-color:#000">2</span></span><span style="color:rgb(150,203,89)">2WIRE></span>&nbsp;sle4442<span style="color:#F5F"><span style="background-color:#000">&nbsp;init</span></span><span style="color:rgb(150,203,89)">2WIRE></span>&nbsp;sle4442&nbsp;<span style="color:#F5F"><span style="background-color:#000">&nbsp;init</span></span><span style="color:rgb(150,203,89)">2WIRE></span>&nbsp;sle4442&nbsp;-<span style="color:#F5F"><span style="background-color:#000">a&nbsp;&ltaddress></span></span><span style="color:rgb(150,203,89)">2WIRE></span>&nbsp;sle4442&nbsp;-h<span style="color:rgb(150,203,89)">2WIRE></span>&nbsp;sle4442&nbsp;-h
+
+usage:
+&nbsp;&nbsp;<span style="color:rgb(191,165,48)">sle4442&nbsp;[init|dump|unlock|write|erase|psc]
+	[-a&nbsp;&ltaddress>]&nbsp;[-v&nbsp;&ltvalue>]&nbsp;[-p&nbsp;&ltcurrent&nbsp;psc>]&nbsp;[-n&nbsp;&ltnew&nbsp;psc>]&nbsp;[-f&nbsp;&ltdump&nbsp;file>]&nbsp;[-s&nbsp;&ltstart&nbsp;address>]&nbsp;[-b&nbsp;&ltbytes>]&nbsp;[-h(elp)]</span>
+
+<span style="color:rgb(191,165,48)">SLE4442&nbsp;smart&nbsp;card&nbsp;interface</span>
+
+actions:
+&nbsp;&nbsp;<span style="color:rgb(150,203,89)">init</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Initialize&nbsp;card&nbsp;with&nbsp;ISO7816-3&nbsp;ATR.&nbsp;Default&nbsp;action</span>
+&nbsp;&nbsp;<span style="color:rgb(150,203,89)">dump</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Display&nbsp;main,&nbsp;security&nbsp;and&nbsp;protect&nbsp;memory</span>
+&nbsp;&nbsp;<span style="color:rgb(150,203,89)">unlock</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Unlock&nbsp;card&nbsp;with&nbsp;Programmable&nbsp;Security&nbsp;Code&nbsp;(PSC)</span>
+&nbsp;&nbsp;<span style="color:rgb(150,203,89)">write</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Write&nbsp;data&nbsp;to&nbsp;card&nbsp;(requires&nbsp;unlock)</span>
+&nbsp;&nbsp;<span style="color:rgb(150,203,89)">erase</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Erase&nbsp;data&nbsp;from&nbsp;range&nbsp;0x32-0x255&nbsp;(requires&nbsp;unlock)</span>
+&nbsp;&nbsp;<span style="color:rgb(150,203,89)">psc</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Change&nbsp;Programmable&nbsp;Security&nbsp;Code&nbsp;(PSC)</span>
+&nbsp;&nbsp;<span style="color:rgb(150,203,89)">protect</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Write&nbsp;32&nbsp;bit&nbsp;protection&nbsp;memory&nbsp;(requires&nbsp;unlock)</span>
+
+options:
+&nbsp;&nbsp;<span style="color:rgb(150,203,89)">-a,&nbsp;--address&nbsp;&ltaddress></span>&nbsp;<span style="color:rgb(191,165,48)">Write&nbsp;address&nbsp;flag</span>
+&nbsp;&nbsp;<span style="color:rgb(150,203,89)">-v,&nbsp;--value&nbsp;&ltvalue></span>&nbsp;<span style="color:rgb(191,165,48)">Write&nbsp;value&nbsp;flag</span>
+&nbsp;&nbsp;<span style="color:rgb(150,203,89)">-p,&nbsp;--current&nbsp;&ltpsc></span>&nbsp;<span style="color:rgb(191,165,48)">Current&nbsp;Programmable&nbsp;Security&nbsp;Code&nbsp;(PSC)&nbsp;flag</span>
+&nbsp;&nbsp;<span style="color:rgb(150,203,89)">-n,&nbsp;--new&nbsp;&ltpsc></span>&nbsp;<span style="color:rgb(191,165,48)">New&nbsp;Programmable&nbsp;Security&nbsp;Code&nbsp;(PSC)&nbsp;flag</span>
+&nbsp;&nbsp;<span style="color:rgb(150,203,89)">-f,&nbsp;--file&nbsp;&ltfile></span>&nbsp;<span style="color:rgb(191,165,48)">Save&nbsp;dump&nbsp;to&nbsp;&ltfile&nbsp;name></span>
+&nbsp;&nbsp;<span style="color:rgb(150,203,89)">-s,&nbsp;--start&nbsp;&ltaddr></span>&nbsp;<span style="color:rgb(191,165,48)">Dump:&nbsp;start&nbsp;address</span>
+&nbsp;&nbsp;<span style="color:rgb(150,203,89)">-b,&nbsp;--bytes&nbsp;&ltcount></span>&nbsp;<span style="color:rgb(191,165,48)">Dump:&nbsp;number&nbsp;of&nbsp;bytes</span>
+&nbsp;&nbsp;<span style="color:rgb(150,203,89)">-q,&nbsp;--quiet</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Dump:&nbsp;quiet&nbsp;mode,&nbsp;disable&nbsp;address&nbsp;and&nbsp;ASCII&nbsp;columns</span>
+&nbsp;&nbsp;<span style="color:rgb(150,203,89)">-h,&nbsp;--help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:rgb(191,165,48)">Get&nbsp;additional&nbsp;help</span>
+
+examples:
+&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Initialize&nbsp;and&nbsp;probe:</span>&nbsp;sle4442&nbsp;init
+&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Dump&nbsp;contents:</span>&nbsp;sle4442&nbsp;dump
+&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Dump&nbsp;32&nbsp;bytes&nbsp;starting&nbsp;at&nbsp;address&nbsp;0x50:</span>&nbsp;sle4442&nbsp;dump&nbsp;-s&nbsp;0x50&nbsp;-b&nbsp;32
+&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Dump&nbsp;contents&nbsp;to&nbsp;file:</span>&nbsp;sle4442&nbsp;dump&nbsp;-f&nbsp;dump.bin
+&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Dump&nbsp;format:</span>&nbsp;DATA[0:255],SECMEM[256:259],PRTMEM[260:263]
+&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Unlock&nbsp;card:</span>&nbsp;sle4442&nbsp;unlock&nbsp;-p&nbsp;0xffffff
+&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Write&nbsp;a&nbsp;value:</span>&nbsp;sle4442&nbsp;write&nbsp;-a&nbsp;0xff&nbsp;-v&nbsp;0x55
+&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Erase&nbsp;memory:</span>&nbsp;sle4442&nbsp;erase
+&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Update&nbsp;PSC:</span>&nbsp;sle4442&nbsp;psc&nbsp;-p&nbsp;0xffffff&nbsp;-n&nbsp;0x000000
+&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Write&nbsp;protection&nbsp;mem:</span>&nbsp;sle4442&nbsp;protect&nbsp;-v&nbsp;0x000000
+
+<span style="color:rgb(150,203,89)">2WIRE></span>&nbsp;

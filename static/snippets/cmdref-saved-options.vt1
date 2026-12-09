@@ -27,7 +27,7 @@ Terminal:&nbsp;[38;2;83;166;230m80[0mx[38;2;83;166;230m24[0m
 &nbsp;[38;2;191;165;48mClock&nbsp;stretching[0m:&nbsp;OFF&nbsp;
 
 [38;2;191;165;48mDisplay&nbsp;format:[0m&nbsp;Auto
-[38;2;191;165;48mData&nbsp;format:[0m&nbsp;8&nbsp;bits,&nbsp;MSB&nbsp;bitorder
+[38;2;191;165;48mData&nbsp;format:[0m&nbsp;8&nbsp;bits,&nbsp;LSB&nbsp;bitorder
 [38;2;191;165;48mPull-up&nbsp;resistors:[0m&nbsp;OFF
 [38;2;191;165;48mPower&nbsp;supply:[0m&nbsp;OFF
 [38;2;191;165;48mFrequency&nbsp;generators:[0m&nbsp;OFF

@@ -1,2 +1,25 @@
 <span style="color:rgb(191,165,48)">Mode:</span>&nbsp;Auto
-<span style="color:rgb(150,203,89)">HiZ></span>&nbsp;<span style="color:rgb(150,203,89)">HiZ></span>&nbsp;W<span style="color:#F5F"><span style="background-color:#000">&nbsp;[volts]</span></span>
+<span style="color:rgb(150,203,89)">HiZ></span>&nbsp;<span style="color:rgb(150,203,89)">HiZ></span>&nbsp;W<span style="color:#F5F"><span style="background-color:#000">&nbsp;[volts]</span></span><span style="color:rgb(150,203,89)">HiZ></span>&nbsp;W&nbsp;<span style="color:#F5F"><span style="background-color:#000">&nbsp;[volts]</span></span><span style="color:rgb(150,203,89)">HiZ></span>&nbsp;W&nbsp;-<span style="color:#F5F"><span style="background-color:#000">u&nbsp;&lt%></span></span><span style="color:rgb(150,203,89)">HiZ></span>&nbsp;W&nbsp;-h<span style="color:rgb(150,203,89)">HiZ></span>&nbsp;W&nbsp;-h
+
+usage:
+&nbsp;&nbsp;<span style="color:rgb(191,165,48)">w|W	[volts]&nbsp;[current]&nbsp;[-u&nbsp;&lt%>]</span>
+
+<span style="color:rgb(191,165,48)">W&nbsp;-&nbsp;enable&nbsp;onboard&nbsp;power&nbsp;supply,&nbsp;show&nbsp;configuration&nbsp;menu.</span>
+
+positional&nbsp;arguments:
+&nbsp;&nbsp;<span style="color:rgb(150,203,89)">[volts]</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Voltage,&nbsp;0.8-5.0volts</span>
+&nbsp;&nbsp;<span style="color:rgb(150,203,89)">[current]</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Current&nbsp;limit,&nbsp;0-500mA</span>
+
+options:
+&nbsp;&nbsp;<span style="color:rgb(150,203,89)">-u,&nbsp;--undervoltage&nbsp;&lt%></span>&nbsp;<span style="color:rgb(191,165,48)">Undervoltage&nbsp;limit&nbsp;&ltpercent></span>
+&nbsp;&nbsp;<span style="color:rgb(150,203,89)">-h,&nbsp;--help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:rgb(191,165,48)">Get&nbsp;additional&nbsp;help</span>
+
+examples:
+&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Disable:</span>&nbsp;w
+&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Enable,&nbsp;with&nbsp;menu:</span>&nbsp;W
+&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Enable&nbsp;5v,&nbsp;50mA&nbsp;fuse,&nbsp;10%&nbsp;undervoltage&nbsp;limit:</span>&nbsp;W&nbsp;5&nbsp;50
+&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Enable&nbsp;3.3v,&nbsp;300mA&nbsp;default&nbsp;fuse,&nbsp;10%&nbsp;undervoltage&nbsp;limit:</span>&nbsp;W&nbsp;3.3
+&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Enable&nbsp;3.3v,&nbsp;100mA&nbsp;fuse,&nbsp;20%&nbsp;undervoltage&nbsp;limit:</span>&nbsp;W&nbsp;3.3&nbsp;100&nbsp;-u&nbsp;20
+&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Enable&nbsp;3.3v,&nbsp;no&nbsp;fuse,&nbsp;no&nbsp;undervoltage&nbsp;limit:</span>&nbsp;W&nbsp;3.3&nbsp;0&nbsp;-u&nbsp;100
+
+<span style="color:rgb(150,203,89)">HiZ></span>&nbsp;
