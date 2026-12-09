@@ -1,0 +1,5 @@
+m hiz
+# cmdref-otpdump
+otpdump -h
+# stop
+m hiz

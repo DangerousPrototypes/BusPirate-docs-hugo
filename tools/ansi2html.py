@@ -102,6 +102,9 @@ class AnsiToHtml:
             (r"^\x1b\[\(B", lambda _: ""),
             (r"^\x1b\[999;999H", lambda _: ""),  # Ignore cursor position
             (r"^\x1b\[6n", lambda _: ""),  # Ignore device status report
+            (r"^\x1b\[\d*[ABCD]", lambda _: ""),  # Ignore relative cursor movement
+            (r"^\x1b\[\d*(?:;\d+)?[Hf]", lambda _: ""),  # Ignore absolute cursor movement
+            (r"^\x1b\[\??\d*[hlsu]", lambda _: ""),  # Ignore cursor/mode controls
             (r"^\x1b\[\?3l", lambda _: ""),  # Ignore VT100 mode reset
             (r"^\x1b\]0;.*?\x07", lambda _: ""),  # Ignore OSC (Operating System Command) sequences            
             (r"^\x1b\[2J", lambda _: ""),  # Ignore "clear screen"
@@ -111,8 +114,10 @@ class AnsiToHtml:
             (r"^\x1b\[48;2;(\d+);(\d+);(\d+)m", lambda m: self.push_background_color(f"rgb({m.group(1)},{m.group(2)},{m.group(3)})")),
             (r"^\x1b\[38;5;(\d+)m", lambda m: self.push_foreground_color(self.options["colors"][int(m.group(1))])),
             (r"^\x1b\[48;5;(\d+)m", lambda m: self.push_background_color(self.options["colors"][int(m.group(1))])),
+            (r"^\r", lambda _: ""),
             (r"^\n", lambda _: "<br/>" if self.options["newline"] else "\n"),
             (r"^\x1b\[((?:\d{1,3};?)+|)m", lambda m: "".join(self.handle_display(code) for code in m.group(1).split(";") if code)),
+            (r"^\x1b\[[0-9;?]*[A-Za-z]", lambda _: ""),  # Ignore other CSI controls
             (r"^(([^\x1b\x08\r\n])+)", lambda m: escape(m.group(1)) if self.options["escape_xml"] else m.group(1))
         ]
         while text:

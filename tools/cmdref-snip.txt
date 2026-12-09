@@ -136,7 +136,6 @@ F
 5
 # cmdref-freq-off
 f
-1
 # stop
 m 2wire -s 400
 # cmdref-bitwise-tick
@@ -183,9 +182,6 @@ pause -h
 # stop
 # cmdref-bug
 bug -h
-# stop
-# cmdref-otpdump
-otpdump -h
 # stop
 # cmdref-dummy
 dummy -h

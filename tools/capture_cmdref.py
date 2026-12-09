@@ -15,8 +15,10 @@ TOOLS_DIR = Path(__file__).resolve().parent
 REFERENCE_FILE = TOOLS_DIR.parent / "content" / "docs" / "command-reference.md"
 MASTER_SNIP = TOOLS_DIR / "cmdref-snip.txt"
 MASTER_CAST = TOOLS_DIR / "cmdref-cast.txt"
+PLATFORM_SCRIPTS = (TOOLS_DIR / "cmdref-rp2350-snip.txt",)
 
 EXCLUDED = {
+    "cmdref-otpdump": "requires an RP2350 firmware target",
     "cmdref-usbpd-status": "requires an AP33772S and USB PD source",
     "cmdref-usbpd-request-fixed": "requires an AP33772S and USB PD source",
     "cmdref-usbpd-request-programmable": "requires an AP33772S and USB PD source",
@@ -43,11 +45,14 @@ def report_coverage() -> bool:
     snips = capture_ids(MASTER_SNIP)
     casts = capture_ids(MASTER_CAST)
     master = snips | casts
+    for script in PLATFORM_SCRIPTS:
+        master.update(capture_ids(script))
     referenced = referenced_capture_ids()
     omitted = referenced - master
     omissions = sorted(capture for capture in omitted if capture.startswith("cmdref-") and capture not in EXCLUDED)
     print(f"Master snips: {len(snips)}")
     print(f"Master casts: {len(casts)}")
+    print(f"Platform-specific scripts: {len(PLATFORM_SCRIPTS)}")
     if omissions:
         print("Unclassified command-reference captures:")
         for capture in omissions:
@@ -75,7 +80,7 @@ def verify_outputs(snips: set[str], casts: set[str]) -> None:
     broken = []
     for capture in snips:
         content = (snippet_dir / f"{capture}.vt1").read_text(encoding="utf-8", errors="ignore")
-        if "Invalid&nbsp;command" in content or "Invalid command" in content:
+        if capture not in EXCLUDED and ("Invalid&nbsp;command" in content or "Invalid command" in content):
             broken.append(f"{capture}: invalid-command error")
     if broken:
         raise RuntimeError("broken snippet captures: " + ", ".join(broken))

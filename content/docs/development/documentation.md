@@ -268,7 +268,7 @@ The wrapper:
 2. Formats internal storage at the start of the snippet run, then enters and exits `c` to recreate `bpconfig.bp` in a known clean state.
 3. Runs the static snippets with the toolbar disabled.
 4. Runs the casts with the toolbar enabled.
-5. Reports captures that require a particular connected device or adapter and are intentionally maintained outside the master refresh.
+5. Reports captures that require a particular connected device, adapter, or board target and are intentionally maintained outside the master refresh.
 
 Use `--dry-run` to print the commands and coverage report without opening a serial port. The master run includes PSU, PWM, pin, bus-syntax, and formatting demonstrations. Captures that require a specific external chip, memory device, sensor, or USB-PD adapter remain in separate scripts so the required hardware can be attached manually.
 
