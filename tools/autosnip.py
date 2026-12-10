@@ -113,8 +113,6 @@ def main():
                         current_filename = args.output + action
                         html_file = open(current_filename + ".vt1", "w", encoding="utf-8")
                         output = ""
-                        serial_conn.write(b"\r")
-                        state = state_wait_prompt
                         if args.debug:
                             print(f"Saving output to {action}.")
                     continue

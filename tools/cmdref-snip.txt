@@ -75,7 +75,8 @@ L
 # stop
 # cmdref-o
 o
-o hex
+x
+o auto
 # stop
 # cmdref-help-psu
 W -h

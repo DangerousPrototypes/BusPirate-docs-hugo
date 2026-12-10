@@ -441,7 +441,7 @@ The onboard pull-up resistors **are powered through the VREF/VOUT pin of the IO 
 A warning is displayed if there's no voltage on the VREF/VOUT pin. Check the status bar or voltage report ```v``` to verify that a voltage is present on VOUT/VREF.
 {{% /alert %}}
 
-#### ```p/P``` Pull-x resistor (7+)
+### ```p/P``` Pull-x resistor (7+)
 
 ```p/P <value> [-d] [-p <pins>]```
 
@@ -453,13 +453,17 @@ On Bus Pirate 7+ ```p``` and ```P``` control the programmable pull-x resistors. 
 - ```P 10K -p 0123``` - Apply 10K pull-ups only to IO0-IO3.
 - ```p``` - Disable all programmable pull resistors.
 
-On PullX hardware, available values are `1.3K`, `1.5K`, `1.8K`, `2.2K`, `3.2K`, `4.7K`, `10K`, and `1M`. `-d` selects pull-down instead of pull-up; `-p` selects the IO pins with a digit string. Older hardware keeps the simpler `P` enable / `p` disable behavior.
+On PullX hardware, available values are `1.3K`, `1.5K`, `1.8K`, `2.2K`, `3.2K`, `4.7K`, `10K`, and `1M` (pull-down only). `-d` selects pull-down instead of pull-up; `-p` selects the IO pins with a digit string. Older hardware keeps the simpler `P` enable / `p` disable behavior.
 
 |Option|Description|
 |------|-----------|
-|`<value>`|Specify the pull resistance value. Available values are `1.3K`, `1.5K`, `1.8K`, `2.2K`, `3.2K`, `4.7K`, `10K`, and `1M`.|
+|`<value>`|Specify the pull resistance value. Available values are `1.3K`, `1.5K`, `1.8K`, `2.2K`, `3.2K`, `4.7K`, `10K`, and `1M` (pull-down only).|
 |`-d`|Select pull-down instead of pull-up.|
 |`-p <pins>`|Select the IO pins with a digit string.|
+
+{{% alert context="info" %}}
+1M is only available as a pull-down resistor.
+{{% /alert %}}
 
 ### ```g/G``` Frequency generator
 
@@ -551,13 +555,44 @@ Only half of the pins support frequency measurement. The Bus Pirate will warn yo
 
 
 
-### ```=X``` Convert to HEX/DEC/BIN number format
+### ```= <expression>``` Evaluate and convert a number
 
 {{< termfile  source="static/snippets/cmdref-convert.html" >}} 
 
-Convert between HEX, DEC and BIN number formats easily. Type ```=``` followed by a number to see the HEX/DEC/BIN equivalent. 
+Type ```=``` followed by an integer or expression to evaluate it and display the result in HEX, DEC and BIN formats. Printable ASCII results are also shown as a character.
 
-- ```= <number>``` - Display the HEX/DEC/BIN equivalent of \<number>.  
+- ```= <expression>``` - Evaluate \<expression> and display its HEX/DEC/BIN equivalent.
+
+Decimal, hexadecimal and binary literals are supported:
+
+| Literal | Example |
+|---------|---------|
+| Decimal | ```= 255``` |
+| Hexadecimal | ```= 0xFF``` |
+| Binary | ```= 0b11111111``` |
+
+Operators are listed from highest to lowest precedence:
+
+| Precedence | Operators | Operation |
+|:----------:|:---------:|-----------|
+| 1 | ```~```, unary ```-``` | Bitwise NOT, negate |
+| 2 | ```*```, ```/```, ```%``` | Multiply, divide, modulo |
+| 3 | ```+```, ```-``` | Add, subtract |
+| 4 | ```<<```, ```>>``` | Shift left, shift right |
+| 5 | ```&``` | Bitwise AND |
+| 6 | ```^``` | Bitwise XOR |
+| 7 | ```\|``` | Bitwise OR |
+| Grouping | ```()``` | Override precedence |
+
+Examples:
+
+- ```= 0xFF & (1 << 4)``` returns ```0x10```.
+- ```= (0xF0 | 0x0F) ^ 0xFF``` returns ```0x00```.
+- ```= ~0xFF & 0xFFFF``` returns ```0xFF00```.
+
+Expressions use 32-bit unsigned integer arithmetic; addition, subtraction, multiplication, bitwise NOT and shifts wrap at 32 bits. Division is integer division. Shift counts are masked to the range 0–31. Division or modulo by zero is rejected.
+
+Parentheses and unary operators may be combined to a maximum of **16 nested levels**. Deeper expressions are rejected with `Expression too complex`.
 
 {{% alert context="info" %}}
 To change the Bus Pirate output display format see the [```o``` command]({{% relref "/docs/command-reference/#o-data-output-display-format" %}}).
