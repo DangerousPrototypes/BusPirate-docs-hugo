@@ -1,101 +1,42 @@
-
 <span style="color:rgb(150,203,89)">SPI></span>&nbsp;
 
-
-
-<span style="color:rgb(150,203,89)">SPI></span>&nbsp;
-<span style="color:rgb(150,203,89)">SPI></span>&nbsp;f<span style="color:#F5F"><span style="background-color:#000">&nbsp;[pin]</span></span>
-
-<span style="color:rgb(150,203,89)">SPI></span>&nbsp;fl<span style="color:#F5F"><span style="background-color:#000">eet</span></span>
-
-<span style="color:rgb(150,203,89)">SPI></span>&nbsp;fla<span style="color:#F5F"><span style="background-color:#000">sh</span></span>
-
-<span style="color:rgb(150,203,89)">SPI></span>&nbsp;flas<span style="color:#F5F"><span style="background-color:#000">h</span></span>
-
-<span style="color:rgb(150,203,89)">SPI></span>&nbsp;flash<span style="color:#F5F"><span style="background-color:#000">&nbsp;probe</span></span>
-
-<span style="color:rgb(150,203,89)">SPI></span>&nbsp;flash&nbsp;<span style="color:#F5F"><span style="background-color:#000">&nbsp;probe</span></span>
-
-<span style="color:rgb(150,203,89)">SPI></span>&nbsp;flash&nbsp;-<span style="color:#F5F"><span style="background-color:#000">f&nbsp;&ltfile></span></span>
-
 <span style="color:rgb(150,203,89)">SPI></span>&nbsp;flash&nbsp;-h
-
-<span style="color:rgb(150,203,89)">SPI></span>&nbsp;flash&nbsp;-h
-
-
 
 usage:
-
 &nbsp;&nbsp;<span style="color:rgb(191,165,48)">flash&nbsp;[probe|dump|erase|write|read|verify|test]
-
 	[-f&nbsp;&ltfile>]&nbsp;[-e(rase)]&nbsp;[-v(verify)]&nbsp;[-h(elp)]</span>
-
-
 
 <span style="color:rgb(191,165,48)">read,&nbsp;write&nbsp;and&nbsp;erase&nbsp;flash&nbsp;chips&nbsp;using&nbsp;SFDP&nbsp;info&nbsp;if&nbsp;available</span>
 
-
-
 actions:
-
 &nbsp;&nbsp;<span style="color:rgb(150,203,89)">probe</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Probe&nbsp;flash&nbsp;chip&nbsp;for&nbsp;ID&nbsp;and&nbsp;SFDP&nbsp;info</span>
-
 &nbsp;&nbsp;<span style="color:rgb(150,203,89)">dump</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Show&nbsp;contents.&nbsp;Space&nbsp;to&nbsp;continue,&nbsp;x&nbsp;to&nbsp;exit</span>
-
 &nbsp;&nbsp;<span style="color:rgb(150,203,89)">erase</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Erase&nbsp;flash&nbsp;chip</span>
-
 &nbsp;&nbsp;<span style="color:rgb(150,203,89)">write</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Write&nbsp;file&nbsp;to&nbsp;flash&nbsp;chip</span>
-
 &nbsp;&nbsp;<span style="color:rgb(150,203,89)">read</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Read&nbsp;flash&nbsp;chip&nbsp;to&nbsp;file</span>
-
 &nbsp;&nbsp;<span style="color:rgb(150,203,89)">verify</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Verify&nbsp;flash&nbsp;chip&nbsp;against&nbsp;file</span>
-
 &nbsp;&nbsp;<span style="color:rgb(150,203,89)">test</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Erase&nbsp;and&nbsp;write&nbsp;full&nbsp;chip&nbsp;with&nbsp;dummy&nbsp;data,&nbsp;verify</span>
 
-
-
 options:
-
 &nbsp;&nbsp;<span style="color:rgb(150,203,89)">-f,&nbsp;--file&nbsp;&ltfile></span>&nbsp;<span style="color:rgb(191,165,48)">File&nbsp;flag.&nbsp;File&nbsp;to&nbsp;write,&nbsp;read&nbsp;or&nbsp;verify</span>
-
 &nbsp;&nbsp;<span style="color:rgb(150,203,89)">-e,&nbsp;--erase</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Erase&nbsp;flag.&nbsp;Add&nbsp;erase&nbsp;before&nbsp;write</span>
-
 &nbsp;&nbsp;<span style="color:rgb(150,203,89)">-v,&nbsp;--verify</span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Verify&nbsp;flag.&nbsp;Add&nbsp;verify&nbsp;after&nbsp;write&nbsp;or&nbsp;erase</span>
-
 &nbsp;&nbsp;<span style="color:rgb(150,203,89)">-s,&nbsp;--start&nbsp;&ltaddr></span>&nbsp;<span style="color:rgb(191,165,48)">Dump:&nbsp;start&nbsp;address</span>
-
 &nbsp;&nbsp;<span style="color:rgb(150,203,89)">-b,&nbsp;--bytes&nbsp;&ltcount></span>&nbsp;<span style="color:rgb(191,165,48)">Dump:&nbsp;number&nbsp;of&nbsp;bytes</span>
-
 &nbsp;&nbsp;<span style="color:rgb(150,203,89)">-q,&nbsp;--quiet</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Dump:&nbsp;quiet&nbsp;mode,&nbsp;disable&nbsp;address&nbsp;and&nbsp;ASCII&nbsp;columns</span>
-
 &nbsp;&nbsp;<span style="color:rgb(150,203,89)">-c,&nbsp;--nopager</span>&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Dump:&nbsp;disable&nbsp;pager</span>
-
 &nbsp;&nbsp;<span style="color:rgb(150,203,89)">-o,&nbsp;--override</span>&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Read&nbsp;without&nbsp;detect&nbsp;(0x03&nbsp;command),&nbsp;-b&nbsp;to&nbsp;specify&nbsp;bytes&nbsp;to&nbsp;read</span>
-
 &nbsp;&nbsp;<span style="color:rgb(150,203,89)">-y,&nbsp;--yes</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:rgb(191,165,48)">Override&nbsp;yes/no&nbsp;prompt&nbsp;for&nbsp;destructive&nbsp;actions&nbsp;(erase,&nbsp;write,&nbsp;test)</span>
-
 &nbsp;&nbsp;<span style="color:rgb(150,203,89)">-h,&nbsp;--help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:rgb(191,165,48)">Get&nbsp;additional&nbsp;help</span>
 
-
-
 examples:
-
 &nbsp;&nbsp;<span style="color:rgb(191,165,48)">Initialize&nbsp;and&nbsp;probe:</span>&nbsp;flash&nbsp;probe
-
 &nbsp;&nbsp;<span style="color:rgb(191,165,48)">Show&nbsp;flash&nbsp;contents&nbsp;(x&nbsp;to&nbsp;exit):</span>&nbsp;flash&nbsp;dump
-
 &nbsp;&nbsp;<span style="color:rgb(191,165,48)">Show&nbsp;16&nbsp;bytes&nbsp;starting&nbsp;at&nbsp;address&nbsp;0x60:</span>&nbsp;flash&nbsp;dump&nbsp;-s&nbsp;0x60&nbsp;-b&nbsp;16
-
 &nbsp;&nbsp;<span style="color:rgb(191,165,48)">Erase&nbsp;and&nbsp;program,&nbsp;with&nbsp;verify:</span>&nbsp;flash&nbsp;write&nbsp;-f&nbsp;example.bin&nbsp;-e&nbsp;-v
-
 &nbsp;&nbsp;<span style="color:rgb(191,165,48)">Read&nbsp;to&nbsp;file:</span>&nbsp;flash&nbsp;read&nbsp;-f&nbsp;example.bin
-
 &nbsp;&nbsp;<span style="color:rgb(191,165,48)">Verify&nbsp;with&nbsp;file:</span>&nbsp;flash&nbsp;verify&nbsp;-f&nbsp;example.bin
-
 &nbsp;&nbsp;<span style="color:rgb(191,165,48)">Test&nbsp;chip&nbsp;(full&nbsp;erase/write/verify):</span>&nbsp;flash&nbsp;test
-
 &nbsp;&nbsp;<span style="color:rgb(191,165,48)">Force&nbsp;dump:</span>&nbsp;flash&nbsp;read&nbsp;-o&nbsp;-b&nbsp;&ltbytes>&nbsp;-f&nbsp;&ltfile>
-
-
 
 <span style="color:rgb(150,203,89)">SPI></span>&nbsp;
